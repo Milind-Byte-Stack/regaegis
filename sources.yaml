@@ -1,0 +1,97 @@
+# RegAegis source list. "direct: true" = the script downloads it.
+# "direct: false" = open the page, download the latest file into data/raw/, and fill in version/date.
+emir:
+  - id: E1
+    title: EMIR Reporting hub (RTS/ITS, XML schemas, validation rules)
+    url: https://www.esma.europa.eu/data-reporting/emir-reporting
+    direct: false
+  - id: E2
+    title: Guidelines on reporting under EMIR REFIT (final report)
+    ref: ESMA74-362-2281
+    url: https://www.esma.europa.eu/sites/default/files/library/esma74-362-2281_final_report_guidelines_emir_refit.pdf
+    direct: true
+  - id: E3
+    title: EMIR REFIT validation rules, reconciliation tolerances and template for notification of errors and omissions
+    ref: ESMA74-362-2683
+    url: https://www.esma.europa.eu/sites/default/files/library/esma74-362-2683_emir_refit_validation_rules_reconciliation_tolerances_and_template_for_notifications_of_dq_issues.xlsx
+    direct: true
+    note: Confirmed still the latest on the E1 hub (checked 16 Dec 2026)
+    date: 2023-09-06
+  - id: E4
+    title: Q&A on EMIR implementation (older; parts pre-REFIT)
+    ref: ESMA70-1861941480-52
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-52_qa_on_emir_implementation.pdf
+    direct: true
+  - id: E5
+    title: ESMA Q&A tool - filter "EMIR Reporting"
+    url: https://www.esma.europa.eu/rules-databases-library/questions-and-answers
+    direct: false
+mifir:
+  - id: M1
+    title: RTS 22 - Commission Delegated Regulation (EU) 2017/590
+    url: https://eur-lex.europa.eu/eli/reg_del/2017/590/oj
+    direct: false
+  - id: M2
+    title: Guidelines on transaction reporting, order record keeping and clock synchronisation
+    ref: ESMA/2016/1452
+    url: https://www.esma.europa.eu/sites/default/files/library/2016-1452_guidelines_mifid_ii_transaction_reporting.pdf
+    direct: true
+  - id: M3
+    title: Q&A on MiFIR data reporting
+    ref: ESMA70-1861941480-56
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-56_qas_mifir_data_reporting.pdf
+    direct: true
+  - id: M4
+    title: Transaction reporting validation rules (2022 update)
+    ref: ESMA65-8-2594
+    url: https://www.esma.europa.eu/sites/default/files/library/esma65-8-2594_annex_1_mifir_transaction_reporting_validation_rules.xlsx
+    direct: true
+  - id: M5
+    title: Technical reporting instructions - MiFIR transaction reporting
+    ref: ESMA65-8-2356
+    url: https://www.esma.europa.eu/sites/default/files/library/esma65-8-2356_mifir_transaction_reporting_technical_reporting_instructions.pdf
+    direct: true
+  - id: M6
+    title: MiFIR Art. 26 transaction data quality framework (May 2025)
+    ref: ESMA12-1406959660-2903
+    url: https://www.esma.europa.eu/sites/default/files/2025-05/ESMA12-1406959660-2903_MiFIR_Art.26_transaction_data_DQ_framework.pdf
+    direct: true
+watch:
+  - id: W1
+    title: ESMA Final Report - simplification of financial transaction reporting ("report once")
+    ref: ESMA12-1406959660-3235
+    date: 2026-07-02
+    url: https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf
+    direct: true
+  - id: W2
+    title: ESMA press release on W1
+    date: 2026-07-02
+    url: https://www.esma.europa.eu/press-news/esma-news/esma-identifies-eu1-billion-potential-annual-savings-simplifying-eu
+    direct: false
+  - id: W3
+    title: ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)
+    ref: ESMA12-2121844265-4779
+    date: 2025-06-23
+    url: https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf
+    direct: true
+  - id: W4
+    title: FCA PS26/15 - Improving the UK transaction reporting regime
+    date: 2026-08-03
+    url: https://www.fca.org.uk/publication/policy/ps26-15.pdf
+    direct: true
+  - id: W5
+    title: FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)
+    ref: CP26/34
+    date: 2026-10-02
+    url: https://www.fca.org.uk/publication/consultation/cp26-34.pdf
+    direct: true
+  - id: W6
+    title: FCA draft MDP transaction reporting schema and validation rules (for the PS26/15 regime, Apr 2028)
+    date: 2026-10-02
+    url: https://www.fca.org.uk/publication/systems-information/draft-mdp-transaction-reporting-schema.zip
+    direct: true
+    note: Listed on https://www.fca.org.uk/markets/market-data-processor
+watch_pages:
+  - https://www.esma.europa.eu/press-news/esma-news
+  - https://www.esma.europa.eu/rules-databases-library/questions-and-answers
+  - https://www.fca.org.uk/news
