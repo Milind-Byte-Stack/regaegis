@@ -3,3 +3,4 @@ data/raw/*
 .env
 .venv/
 __pycache__/
+data/sections.jsonl

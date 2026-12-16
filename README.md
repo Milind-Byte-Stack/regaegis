@@ -13,6 +13,7 @@ RegAegis is an EMIR and MiFIR rulebook copilot and regulatory change watch.
 ```
 pip install -r requirements.txt
 python scripts/fetch_sources.py
+python ingest/build_sections.py
 ```
 Official documents are downloaded locally into `data/raw/` and are not stored in this repo.
 
