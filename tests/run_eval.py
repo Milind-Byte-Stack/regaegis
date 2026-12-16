@@ -58,6 +58,7 @@ def main() -> int:
         out += [f"## {q['id']}. {q['question']}", "",
                 f"**Expected:** {q['expected'].strip()}", "",
                 "**RegAegis answered:**", "", r.render(), "",
+                f"**Searches run:** {' | '.join(r.searches)}", "",
                 f"**Auto-check:** {'pass' if ok else 'check'} ({why})", "",
                 "**Correct and cited?** ____", "", "---", ""]
     RESULTS.write_text("\n".join(out), encoding="utf-8")

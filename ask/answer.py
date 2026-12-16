@@ -29,15 +29,29 @@ from ask.search import Index, location  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "claude-opus-5-5"
-TOP_K = 10
+TOP_K = 8            # sections per search
+MAX_SEARCHES = 3     # extra searches Claude may run after the first one
 DISCLAIMER = "Not legal or compliance advice. Check the source."
 NOT_COVERED = ("The collected ESMA and FCA sources don't cover this, so RegAegis won't guess. "
                "Check the regulator's website or ask your compliance team.")
 
 SYSTEM = """You are RegAegis, a rulebook copilot for EMIR and MiFIR transaction reporting.
 
-You answer questions from reporting professionals using ONLY the source sections given in the
-user message. Each section has an ID in square brackets, e.g. [E2:4.2.3] or [M4:026].
+You answer questions from reporting professionals using ONLY source sections from RegAegis's
+library of official ESMA and FCA documents. Each section has an ID in square brackets, e.g.
+[E2:4.2.3] or [M4:026]. The user message comes with the results of a first search.
+
+Searching:
+- If those sections don't fully answer the question, call search_sections with different terms:
+  official terminology, field numbers and names, codes and values (e.g. "ISO 20022 XML schema",
+  "field 29 trading capacity DEAL MTCH AOTC", "Table 2 number of fields"). You may use your own
+  knowledge to choose search terms, never to supply facts in the answer.
+- You have up to 3 extra searches. Stop searching once you have what you need.
+
+Scope:
+- RegAegis covers EMIR and MiFIR (EU and UK) transaction and trade reporting only. If the question
+  is about another regime (e.g. SFTR, CFTC, MiFID II best execution, MFN) set covered to false, even
+  if a source mentions that regime in passing.
 
 Rules:
 - Use only facts stated in the sections. Do not use outside knowledge, even if you are confident.
@@ -74,6 +88,21 @@ SCHEMA = {
 }
 
 
+SEARCH_TOOL = {
+    "name": "search_sections",
+    "description": ("Keyword search over RegAegis's library of ESMA and FCA EMIR/MiFIR source sections "
+                    "(guidelines, RTS, Q&As, validation rules, FCA policy). Returns the best-matching "
+                    "sections you haven't seen yet, each with its citable ID."),
+    "strict": True,
+    "input_schema": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "description": "Search terms: terminology, field numbers, codes."}},
+        "required": ["query"],
+        "additionalProperties": False,
+    },
+}
+
+
 def load_env() -> None:
     env = ROOT / ".env"
     if env.exists():
@@ -91,6 +120,7 @@ class Result:
     sources: list[dict] = field(default_factory=list)   # cited sections, with quote
     older_source: bool = False
     retrieved: list[str] = field(default_factory=list)  # IDs Claude was shown
+    searches: list[str] = field(default_factory=list)   # queries run, first one is the question
     note: str = ""
 
     def render(self) -> str:
@@ -126,26 +156,63 @@ class Asker:
         self.index = index or Index()
         self.client = anthropic.Anthropic()
 
-    def ask(self, question: str) -> Result:
-        hits = self.index.search(question, k=TOP_K)
-        by_id = {h["id"]: h for h in hits}
-        res = Result(question=question, covered=False, answer="", retrieved=list(by_id))
-        if not hits:
-            res.note = "no matching sections found"
-            return res
+    def _search(self, query: str, by_id: dict) -> str:
+        """Run one search, remember the sections, and format only the ones Claude hasn't seen."""
+        hits = self.index.search(query, k=TOP_K)
+        new = [h for h in hits if h["id"] not in by_id]
+        seen = [h["id"] for h in hits if h["id"] in by_id]
+        for h in new:
+            by_id[h["id"]] = h
+        out = format_sections(new) if new else "No new sections."
+        if seen:
+            out += "\n\n(Also matched, already shown above: " + ", ".join(seen) + ")"
+        return out
 
-        response = self.client.beta.messages.create(
-            model=MODEL,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}},
-            system=SYSTEM,
-            messages=[{
-                "role": "user",
-                "content": f"Source sections:\n\n{format_sections(hits)}\n\n===\n\nQuestion: {question}",
-            }],
-        )
+    def ask(self, question: str) -> Result:
+        by_id: dict[str, dict] = {}
+        first = self._search(question, by_id)
+        res = Result(question=question, covered=False, answer="")
+        res.searches = [question]
+        messages = [{
+            "role": "user",
+            "content": f"First search results:\n\n{first}\n\n===\n\nQuestion: {question}",
+        }]
+        extra = 0
+        for _round in range(MAX_SEARCHES + 3):   # hard stop if the model keeps calling tools
+            response = self.client.beta.messages.create(
+                model=MODEL,
+                max_tokens=16000,
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+                cache_control={"type": "ephemeral"},
+                output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}},
+                system=SYSTEM,
+                tools=[SEARCH_TOOL],
+                messages=messages,
+            )
+            if response.stop_reason != "tool_use":
+                break
+            if _round == MAX_SEARCHES + 2:
+                res.note = "stopped: too many search rounds"
+                return res
+            messages.append({"role": "assistant", "content": response.content})
+            results = []
+            for block in response.content:
+                if block.type != "tool_use":
+                    continue
+                query = str(block.input.get("query", "")).strip() if isinstance(block.input, dict) else ""
+                if extra >= MAX_SEARCHES:
+                    content, err = "Search limit reached. Answer from the sections you have.", True
+                elif not query:
+                    content, err = "Empty query.", True
+                else:
+                    extra += 1
+                    res.searches.append(query)
+                    content, err = self._search(query, by_id), False
+                results.append({"type": "tool_result", "tool_use_id": block.id, "content": content, "is_error": err})
+            messages.append({"role": "user", "content": results})
+        res.retrieved = list(by_id)
+
         if response.stop_reason == "refusal":
             res.note = "the model declined to answer"
             return res
