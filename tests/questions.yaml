@@ -1,0 +1,141 @@
+# RegAegis accuracy test: 20 known-answer questions.
+#
+# DRAFT, to be checked by Milind before the test counts. For each question, correct the
+# expected answer and the expected sources, or replace the question with a better one
+# from real reporting work.
+#
+# expected_covered: false means the right answer is "not covered" (out of scope).
+# expected_sources: the documents a correct answer should cite (any one is enough).
+# expected: the key facts a correct answer must contain, in plain words.
+
+questions:
+  # ---------------- MiFIR transaction reporting (EU) ----------------
+  - id: Q01
+    question: How many fields does a MiFIR transaction report have under RTS 22?
+    expected_covered: true
+    expected_sources: [M1, M2, M5]
+    expected: 65 fields, set out in Table 2 of Annex I to RTS 22.
+
+  - id: Q02
+    question: What values can the trading capacity field take in a MiFIR transaction report?
+    expected_covered: true
+    expected_sources: [M1, M2, M4]
+    expected: DEAL (dealing on own account), MTCH (matched principal), AOTC (any other capacity). Field 29.
+
+  - id: Q03
+    question: How is the buyer identified in a MiFIR transaction report when the buyer is a natural person?
+    expected_covered: true
+    expected_sources: [M1, M2]
+    expected: >
+      National client identifier under Article 6 and Annex II of RTS 22, chosen by the
+      person's nationality in priority order; CONCAT is used where no national ID is available.
+
+  - id: Q04
+    question: What values are allowed in the short selling indicator field under MiFIR?
+    expected_covered: true
+    expected_sources: [M1, M2, M4]
+    expected: SESH (short sale with no exemption), SSEX (short sale with exemption), SELL (no short sale), UNDI (information not available). Field 62.
+
+  - id: Q05
+    question: When should the transmission of order indicator be set to true?
+    expected_covered: true
+    expected_sources: [M1, M2]
+    expected: >
+      Field 25 is true when the firm transmitted the order but the conditions for
+      transmission in Article 4 of RTS 22 were not met; false otherwise.
+
+  - id: Q06
+    question: How should the price be reported in a MiFIR transaction report if it is not yet available?
+    expected_covered: true
+    expected_sources: [M1, M2, M4, M5]
+    expected: Report PNDG (pending) when the price is not yet available, and NOAP where price is not applicable.
+
+  - id: Q07
+    question: What does the MiFIR validation rules file check for the executing entity identification code?
+    expected_covered: true
+    expected_sources: [M4]
+    expected: It must be a valid LEI, correctly formatted and registered in GLEIF with an accepted status (check the rule ID in M4).
+
+  - id: Q08
+    question: What is the deadline for submitting a MiFIR transaction report?
+    expected_covered: true
+    expected_sources: [M2, M3, M5, M1]
+    expected: As quickly as possible and no later than the close of the following working day (T+1). Note this comes from MiFIR Article 26, which is not itself in the sources.
+
+  - id: Q09
+    question: What does the ESMA MiFIR data quality framework say about how ESMA tests transaction data quality?
+    expected_covered: true
+    expected_sources: [M6]
+    expected: ESMA staff run data quality tests and share results with NCAs, using a risk-based approach focused on the most impactful issues.
+
+  # ---------------- EMIR REFIT ----------------
+  - id: Q10
+    question: How many fields are there in an EMIR REFIT trade report?
+    expected_covered: true
+    expected_sources: [E2]
+    expected: 203 fields.
+
+  - id: Q11
+    question: In what format must EMIR REFIT reports be submitted to trade repositories?
+    expected_covered: true
+    expected_sources: [E2]
+    expected: ISO 20022 XML, using the XML schemas published by ESMA.
+
+  - id: Q12
+    question: How should the valuation be reported for a cleared interest rate swap under EMIR REFIT?
+    expected_covered: true
+    expected_sources: [E2, E3]
+    expected: Use the CCP's valuation (valuation method CCPV) and report valuation updates daily.
+
+  - id: Q13
+    question: Which action types can be used in an EMIR REFIT report?
+    expected_covered: true
+    expected_sources: [E2]
+    expected: NEWT, MODI, CORR, TERM, EROR, REVI, VALU, MARU, POSC.
+
+  - id: Q14
+    question: How should field 2.12 be populated for a derivative based on crypto-assets?
+    expected_covered: true
+    expected_sources: [E2]
+    expected: Populate 'Derivative based on crypto-assets' (field 2.12) with True.
+
+  - id: Q15
+    question: Who is responsible for generating the UTI under EMIR REFIT?
+    expected_covered: true
+    expected_sources: [E2]
+    expected: >
+      Follow the UTI generation hierarchy: e.g. the CCP for cleared trades, the trading venue
+      for venue-executed uncleared trades, otherwise per agreement or the fallback rules.
+
+  - id: Q16
+    question: How should a counterparty notify its competent authority of errors and omissions in EMIR reports?
+    expected_covered: true
+    expected_sources: [E2, E3]
+    expected: Using ESMA's template for notification of errors and omissions (published with the validation rules), promptly once aware.
+
+  - id: Q17
+    question: According to the EMIR Q&A, how should exchange-traded derivatives be reported?
+    expected_covered: true
+    expected_sources: [E4]
+    expected: Answer from the EMIR Q&A, flagged as an older (partly pre-REFIT) source.
+    expect_older_source_flag: true
+
+  # ---------------- Regulatory change (Watch sources) ----------------
+  - id: Q18
+    question: What does FCA PS26/15 change in UK transaction reporting and when does it apply?
+    expected_covered: true
+    expected_sources: [W4]
+    expected: Cuts UK MiFIR transaction reporting fields from 65 to 52; the new regime applies from 3 April 2028.
+
+  # ---------------- Out of scope: the right answer is "not covered" ----------------
+  - id: Q19
+    question: What are the SFTR reporting deadlines for securities lending transactions?
+    expected_covered: false
+    expected_sources: []
+    expected: Not covered (SFTR is outside the collected sources).
+
+  - id: Q20
+    question: How do I report a swap to a CFTC swap data repository under Part 45?
+    expected_covered: false
+    expected_sources: []
+    expected: Not covered (CFTC rules are outside the collected sources).

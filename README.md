@@ -15,6 +15,22 @@ pip install -r requirements.txt
 python scripts/fetch_sources.py
 python ingest/build_sections.py
 ```
+
+## Ask a question
+Put your Anthropic API key in a file called `.env` in this folder (it is git-ignored):
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
+Then:
+```
+python ask/answer.py "How should the valuation be reported for a cleared IRS?"
+```
+
+## Accuracy test
+```
+python tests/run_eval.py
+```
+Answers are written to `tests/results.md` for marking against `tests/questions.yaml`.
 Official documents are downloaded locally into `data/raw/` and are not stored in this repo.
 
 ## Status

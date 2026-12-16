@@ -4,3 +4,4 @@ data/raw/*
 .venv/
 __pycache__/
 data/sections.jsonl
+tests/results.md
