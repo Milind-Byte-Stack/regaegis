@@ -18,6 +18,6 @@ python ingest/build_sections.py
 Official documents are downloaded locally into `data/raw/` and are not stored in this repo.
 
 ## Status
-- [ ] Day 1: sources collected and split into sections
+- [x] Day 1: sources collected and split into sections (4,094 sections; 5 of 5 spot checks matched)
 - [ ] Day 2: Ask with citations, plus a 20-question accuracy test
 - [ ] Day 3: Watch cards and demo
