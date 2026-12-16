@@ -41,8 +41,10 @@ OLDER_SOURCES = {"E4"}    # parts pre-date EMIR REFIT: Ask must flag answers fro
 # Patterns that start a new section in a PDF, most specific first.
 HEADING_PATTERNS = [
     ("question", re.compile(r"^((?:[A-Z]{2,6}\s+)?Q(?:uestion)?\s*\d+[a-z]?)\b")),
-    ("article", re.compile(r"^(Article\s+\d+[a-z]?)\b")),
-    ("annex", re.compile(r"^(Annex\s+[IVXLC\d]+)\b", re.IGNORECASE)),
+    # Article / Annex only when the line is a heading ("Article 3" or "Article 3 Definitions"),
+    # not a cross-reference inside a sentence ("Article 3(1) of Regulation ...").
+    ("article", re.compile(r"^(Article\s+\d+[a-z]?)(?:\s+[A-Z][^.;:()]{0,80})?$")),
+    ("annex", re.compile(r"^(Annex\s+[IVXLC\d]+)(?:\s+[A-Z][^.;:()]{0,80})?$", re.IGNORECASE)),
     ("section", re.compile(r"^(\d{1,2}(?:\.\d{1,3}){1,4})\.?\s+\S")),
     ("paragraph", re.compile(r"^(\d{1,4})\.\s+\S")),
 ]
@@ -96,7 +98,10 @@ def match_heading(line: str, state: dict) -> tuple[str, str] | None:
             # Plain "12." numbers also appear in tables and lists: only accept
             # them when they continue the running paragraph count.
             n = int(ident)
-            if not (n == 1 or state["para"] < n <= state["para"] + 3):
+            last = state["para"]
+            # Small steps always; bigger jumps (a missed paragraph) only for a real
+            # sentence, so short table cells like "12. value" don't break the count.
+            if not (n == 1 or last < n <= last + 3 or (last < n <= last + 30 and len(line) > 60)):
                 return None
             state["para"] = n
         elif kind == "section":
@@ -134,8 +139,23 @@ def pdf_sections(data: bytes) -> tuple[list[dict], int, int]:
     empty_pages = 0
 
     def close():
-        if current and len(current["text"].strip()) >= MIN_CHARS:
-            sections.append(current)
+        """Store the current section, split into parts of up to MAX_CHARS, each with its own pages."""
+        if not current or sum(len(l) for _, l in current["lines"]) < MIN_CHARS:
+            return
+        parts, buf = [], []
+        for pno_, line_ in current["lines"]:
+            if buf and sum(len(l) + 1 for _, l in buf) + len(line_) > MAX_CHARS:
+                parts.append(buf)
+                buf = []
+            buf.append((pno_, line_))
+        if buf:
+            parts.append(buf)
+        for n, lines in enumerate(parts, start=1):
+            sections.append({
+                "section_id": current["section_id"], "kind": current["kind"], "part": n,
+                "page": lines[0][0], "page_end": lines[-1][0],
+                "text": "\n".join(l for _, l in lines),
+            })
 
     for pno, page in enumerate(reader.pages, start=1):
         try:
@@ -155,12 +175,11 @@ def pdf_sections(data: bytes) -> tuple[list[dict], int, int]:
                 if kind == "paragraph":
                     ident = f"para {ident}"
                 close()
-                current = {"section_id": ident, "kind": kind, "page": pno, "page_end": pno, "text": line}
+                current = {"section_id": ident, "kind": kind, "lines": [(pno, line)]}
             else:
                 if current is None:
-                    current = {"section_id": f"p{pno}", "kind": "page", "page": pno, "page_end": pno, "text": ""}
-                current["text"] = f"{current['text']}\n{line}" if current["text"] else line
-                current["page_end"] = pno
+                    current = {"section_id": f"p{pno}", "kind": "page", "lines": []}
+                current["lines"].append((pno, line))
     close()
     return sections, len(reader.pages), empty_pages
 
@@ -193,7 +212,7 @@ def table_sections(rows: list[list], sheet: str) -> list[dict]:
         filled = [(h, v) for h, v in zip(headers, r) if v]
         if len(filled) < 2:
             continue
-        rule_id = pick(headers, r, ("rule id", "rule_id", "rule number", "rule no", "error code", "code", "id"))
+        rule_id = re.sub(r"^\d+\.\s*", "", pick(headers, r, ("rule id", "rule_id", "rule number", "rule no", "error code", "code", "id")))
         field = pick(headers, r, ("field name", "field", "name", "element"))
         text = "\n".join(f"{h}: {v}" for h, v in filled)
         out.append({
@@ -281,10 +300,12 @@ def main() -> int:
             continue
         seen = Counter()
         for s in secs:
-            for part_no, part in enumerate(split_long(s["text"]), start=1):
-                rec = {k: v for k, v in s.items() if k != "text"}
-                base = rec["section_id"]
+            base = s["section_id"]
+            if s.get("part", 1) == 1:
                 seen[base] += 1
+            for sub_no, part in enumerate(split_long(s["text"]), start=1):
+                rec = {k: v for k, v in s.items() if k not in ("text", "part")}
+                part_no = max(s.get("part", 1), sub_no)
                 rec["id"] = f"{doc_id}:{base}" + (f"#{seen[base]}" if seen[base] > 1 else "")
                 if part_no > 1:
                     rec["id"] += f"/part{part_no}"
