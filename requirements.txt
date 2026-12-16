@@ -4,3 +4,4 @@ pypdf
 openpyxl
 anthropic
 streamlit
+cryptography

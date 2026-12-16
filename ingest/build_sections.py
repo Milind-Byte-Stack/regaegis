@@ -64,8 +64,29 @@ def clean(text: str) -> str:
     return text.strip()
 
 
-def match_heading(line: str, last_para: int) -> tuple[str, str] | None:
+TOC_LINE = re.compile(r"(\.{4,}|…{2,})\s*\d+\s*$")   # "4.2 Valuation ........ 57"
+
+
+def next_in_outline(prev: list[int], new: list[int]) -> bool:
+    """True if section number `new` can follow `prev` in a document outline.
+
+    Field numbers in tables (e.g. 2.12, 1.4) also look like section numbers;
+    requiring the outline order to hold filters most of them out.
+    """
+    if not prev or (len(new) == 2 and new[1] == 1):   # first heading, or new chapter X.1
+        return True
+    if new == prev + [1]:                                # first child: 4.2 -> 4.2.1
+        return True
+    for k in range(min(len(prev), len(new))):           # next sibling at some level
+        if new[:k] == prev[:k] and prev[k] < new[k] <= prev[k] + 2 and all(n == 1 for n in new[k + 1:]):
+            return True
+    return False
+
+
+def match_heading(line: str, state: dict) -> tuple[str, str] | None:
     """Return (kind, id) if the line starts a new section, else None."""
+    if TOC_LINE.search(line):
+        return None
     for kind, pat in HEADING_PATTERNS:
         m = pat.match(line)
         if not m:
@@ -75,8 +96,14 @@ def match_heading(line: str, last_para: int) -> tuple[str, str] | None:
             # Plain "12." numbers also appear in tables and lists: only accept
             # them when they continue the running paragraph count.
             n = int(ident)
-            if not (n == 1 or last_para < n <= last_para + 3):
+            if not (n == 1 or state["para"] < n <= state["para"] + 3):
                 return None
+            state["para"] = n
+        elif kind == "section":
+            nums = [int(x) for x in ident.split(".")]
+            if not next_in_outline(state["section"], nums):
+                return None
+            state["section"] = nums
         return kind, ident
     return None
 
@@ -103,7 +130,7 @@ def pdf_sections(data: bytes) -> tuple[list[dict], int, int]:
     reader = PdfReader(io.BytesIO(data))
     sections: list[dict] = []
     current = None
-    last_para = 0
+    state = {"para": 0, "section": []}
     empty_pages = 0
 
     def close():
@@ -122,11 +149,10 @@ def pdf_sections(data: bytes) -> tuple[list[dict], int, int]:
             line = line.strip()
             if not line:
                 continue
-            hit = match_heading(line, last_para)
+            hit = match_heading(line, state)
             if hit:
                 kind, ident = hit
                 if kind == "paragraph":
-                    last_para = int(ident)
                     ident = f"para {ident}"
                 close()
                 current = {"section_id": ident, "kind": kind, "page": pno, "page_end": pno, "text": line}
@@ -139,11 +165,14 @@ def pdf_sections(data: bytes) -> tuple[list[dict], int, int]:
     return sections, len(reader.pages), empty_pages
 
 
+BLANK_IDS = {"-", "–", "N/A", "NA", "TBC", "TBD", "NONE", "."}
+
+
 def pick(headers: list[str], row: list[str], words: tuple[str, ...]) -> str:
     """Value of the first column whose header matches, trying words in order of preference."""
     for w in words:
         for h, v in zip(headers, row):
-            if v and (h.lower() == w if w == "id" else w in h.lower()):
+            if v and v.upper() not in BLANK_IDS and (h.lower() == w if w == "id" else w in h.lower()):
                 return v
     return ""
 
@@ -198,6 +227,8 @@ def file_sections(name: str, data: bytes, notes: list[str]) -> list[dict]:
         secs, pages, empty = pdf_sections(data)
         if empty:
             notes.append(f"{name}: {empty} of {pages} pages had no text (scanned or images?)")
+        if pages and len(secs) <= 2 and pages > 3:
+            notes.append(f"{name}: only {len(secs)} section(s) from {pages} pages - check the file has the real content")
         return secs
     if ext in (".xlsx", ".xlsm"):
         return xlsx_sections(data)
