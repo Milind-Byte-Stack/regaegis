@@ -5,3 +5,4 @@ data/raw/*
 __pycache__/
 data/sections.jsonl
 tests/results.md
+data/watch_seen.json

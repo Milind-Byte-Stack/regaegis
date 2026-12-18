@@ -1,39 +1,77 @@
-# RegAegis
+# RegAegis — EMIR & MiFIR copilot
 
 **Every answer cited, every change caught.**
 
-RegAegis is an EMIR and MiFIR rulebook copilot and regulatory change watch.
+RegAegis answers field-level EMIR and MiFIR reporting questions and tracks what is changing, with every answer tied to an official ESMA or FCA source.
 
-- **Ask:** field-level reporting questions answered only from official ESMA and FCA sources, with a citation on every answer.
-- **Watch:** plain-English summary cards for new ESMA and FCA publications: what changed, which fields and controls are affected, and key dates.
+- **Ask:** type a question like *"How should the valuation be reported for a cleared IRS?"* and get a plain-English answer that quotes and links the exact validation rule, guideline paragraph or Q&A. If the sources don't cover it, RegAegis says so instead of guessing.
+- **Watch:** one-screen summary cards of new ESMA and FCA publications on transaction and trade reporting: what changed, which fields and controls it touches, who should care, and the key dates. A person reviews every card before it is published.
 
 > Not legal or compliance advice. Always check the cited source.
 
-## Setup
+![Ask](docs/screenshots/ask.png)
+![Watch](docs/screenshots/watch.png)
+
+## Accuracy
+
+Tested against 20 known-answer questions (MiFIR, EMIR REFIT, UK PS26/15, and two out-of-scope questions that should be declined):
+
+**18 of 20 correct and properly cited** (17 Dec 2026, each answer marked by hand).
+
+The two misses ask for the total number of fields in an RTS 22 report (65) and an EMIR REFIT report (203). The sources list the fields as numbered tables but never state the total, so RegAegis declined rather than count or guess. Questions are in [`tests/questions.yaml`](tests/questions.yaml).
+
+## Guardrails
+
+1. **Only answers from the collected sources.** Every point cites a document, reference and section or rule ID. Citations are checked against what was actually retrieved; anything else is dropped, and an answer with no valid citation becomes "not covered".
+2. **Stays in scope.** Questions about other regimes (SFTR, CFTC, ...) are declined even when a source mentions them in passing.
+3. **Flags older sources.** Answers relying on the EMIR Q&A, which pre-dates REFIT in places, carry a warning.
+4. **Disclaimer on every answer.**
+5. **No official documents in this repo.** A download script and links instead.
+
+## How it works
+
 ```
-pip install -r requirements.txt
-python scripts/fetch_sources.py
-python ingest/build_sections.py
+sources.yaml            16 official ESMA / FCA sources (EMIR, MiFIR, Watch items)
+scripts/fetch_sources.py  downloads them into data/raw/ (not committed)
+ingest/build_sections.py  splits PDFs by paragraph / section / Article / Q&A, and
+                          validation-rule spreadsheets one rule per row -> data/sections.jsonl
+ask/search.py             keyword (BM25) search, aware of field numbers, rule IDs and codes
+ask/answer.py             Claude reads the search results, can run up to 3 follow-up
+                          searches, and answers in structured JSON with citations
+watch/make_card.py        Claude drafts a Watch card from a publication; every point cited
+watch/check_updates.py    weekly check of ESMA and FCA pages for new reporting publications
+app.py                    Streamlit app with Ask and Watch tabs
+tests/                    20-question accuracy test
 ```
 
-## Ask a question
+Built with Python, the Claude API (Claude Opus 5.5) and Streamlit.
+
+## Run it
+
+```
+pip install -r requirements.txt
+python scripts/fetch_sources.py        # then save the few "by hand" files it lists
+python ingest/build_sections.py
+```
 Put your Anthropic API key in a file called `.env` in this folder (it is git-ignored):
 ```
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 Then:
 ```
-python ask/answer.py "How should the valuation be reported for a cleared IRS?"
+streamlit run app.py                                   # the app
+python ask/answer.py "When should field 25 be true?"   # one question from the terminal
+python tests/run_eval.py                               # the accuracy test -> tests/results.md
+python watch/check_updates.py                          # weekly: anything new?
+python watch/make_card.py W4                           # draft a Watch card
 ```
 
-## Accuracy test
-```
-python tests/run_eval.py
-```
-Answers are written to `tests/results.md` for marking against `tests/questions.yaml`.
-Official documents are downloaded locally into `data/raw/` and are not stored in this repo.
+## Sources
 
-## Status
-- [x] Day 1: sources collected and split into sections (4,094 sections; 5 of 5 spot checks matched)
-- [x] Day 2: Ask with citations, plus a 20-question accuracy test: **18 of 20** correct and properly cited (run 17 Dec 2026, marked by hand). The 2 misses are field-count questions the sources never state outright; Ask declined rather than guess.
-- [ ] Day 3: Watch cards and demo
+EMIR REFIT guidelines (ESMA74-362-2281), validation rules (ESMA74-362-2683), EMIR Q&A (ESMA70-1861941480-52), RTS 22 (EU 2017/590), MiFIR transaction reporting guidelines (ESMA/2016/1452), Q&A on MiFIR data reporting, validation rules (ESMA65-8-2594), technical reporting instructions (ESMA65-8-2356), MiFIR data quality framework (May 2025), ESMA's "report once" final report (Jul 2026), ESMA's RTS 22/24 final report (Jun 2025), FCA PS26/15, FCA CP26/34 and the FCA's draft validation rules. Full list with links: [`sources.yaml`](sources.yaml).
+
+## Limits
+
+- Coverage is limited to the documents in `sources.yaml`; Level 1 texts (MiFIR, EMIR) are not included.
+- Keyword search can miss a section phrased very differently from the question; follow-up searches reduce this but don't remove it.
+- Watch cards are drafted by AI and reviewed by a person; they summarise, they don't replace reading the publication.
