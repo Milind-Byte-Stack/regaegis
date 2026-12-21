@@ -1,0 +1,643 @@
+{
+  "title": "FCA CP26/34: draft guidance, transitional rules and User Pack plans for the new UK transaction reporting regime",
+  "headline": "Reporting teams get the FCA's first worked examples for the PS26/15 regime going live on 3 April 2028, covering client indicators, CSSR, derivative lifecycle events, branches, equity swaps, strike price and packages, plus proposed rules for reports and corrections that span the cutover.",
+  "status": "consultation",
+  "what_changed": [
+    {
+      "text": "Proposal: a new FCA Transaction Reporting User Pack will replace the ESMA Guidelines, ESMA Q&A and TOTV opinion from 3 April 2028. Until then, firms should keep having regard to the existing EU materials.",
+      "cites": [
+        "W5:2.2",
+        "W5:2.4",
+        "W5:2.6"
+      ]
+    },
+    {
+      "text": "Draft guidance is proposed in 7 areas: client indicator field, conditional single-sided reporting (CSSR), meaning of a 'transaction', branch execution, equity swaps, strike price and package transactions.",
+      "cites": [
+        "W5:2.8",
+        "W5:2.9"
+      ]
+    },
+    {
+      "text": "Proposed new MAR TP 5 sets transitional rules. Trades executed between 31 March and 2 April 2028 can be reported in UK MiFIR format before 3 April 2028; after that, only the MAR 14 format will be accepted.",
+      "cites": [
+        "W5:3.4",
+        "W5:3.6",
+        "W5:3.7",
+        "W5:Annex 2#4"
+      ]
+    },
+    {
+      "text": "Branch guidance: a trader's physical location alone should not decide reporting obligations. Firms should look at supervisory, governance and operational arrangements and document which branch is responsible.",
+      "cites": [
+        "W5:2.25",
+        "W5:ANNEX II/part6",
+        "W5:ANNEX II/part7"
+      ]
+    },
+    {
+      "text": "The FCA is considering removing EU-only instruments from FCA FIRDS before 3 April 2028, dependent on the Treasury changing the underlying legislation.",
+      "cites": [
+        "W5:3.13",
+        "W5:3.14"
+      ]
+    },
+    {
+      "text": "Proposed consequential amendments would update references to MAR 13/14/15 across the Glossary, COBS, MAR, REC, SYSC and Technical Standards. They would also remove short selling flags from COBS 11.5A record-keeping and from RTS 2017/589 algo-trading records.",
+      "cites": [
+        "W5:4.4",
+        "W5:4.11",
+        "W5:4.19"
+      ]
+    }
+  ],
+  "fields_and_controls": [
+    {
+      "text": "MAR 14 fields 8 and 17 (Client indicator for the buyer/seller) replace RTS 22 fields 8 and 17 (Country of the branch). They are assessed from the executing entity's perspective, for example FALSE for a CCP or for the executing entity itself.",
+      "cites": [
+        "W5:2.11",
+        "W5:2.12",
+        "W5:ANNEX II/part2"
+      ]
+    },
+    {
+      "text": "Under CSSR, the receiving firm populates fields 25/26 (Sending firm identification code) with the original sending firm. Buyer/seller is the sending firm if it deals as principal; otherwise it is the sending firm's client(s), with per-client allocation quantities supplied.",
+      "cites": [
+        "W5:2.15",
+        "W5:2.16",
+        "W5:ANNEX II/part3",
+        "W5:ANNEX II/part4"
+      ]
+    },
+    {
+      "text": "Derivative lifecycle events: report notional increases and decreases as new reports. Field 29 carries the change in notional, field 27 the time of the change, and buyer/seller follow the change in exposure; the original report is not cancelled.",
+      "cites": [
+        "W5:2.21",
+        "W5:ANNEX II/part6",
+        "W5:ANNEX II/part12"
+      ]
+    },
+    {
+      "text": "Equity swaps: Field 31 (Price) uses the reference price of the direct underlying, not the financing spread. Fields 7 and 16 guidance replaces the removed SwpIn/SwpOut tags.",
+      "cites": [
+        "W5:2.29",
+        "W5:2.33",
+        "W5:2.34"
+      ]
+    },
+    {
+      "text": "Field 48 (Strike price) takes 'NOAP' where the strike cannot be determined at execution, for example average-price options. This distinguishes undeterminable strikes from nil strikes.",
+      "cites": [
+        "W5:2.37",
+        "W5:2.39"
+      ]
+    },
+    {
+      "text": "Package transactions: link legs with Field 37 (Package identifier), mirroring the UK EMIR identifier where possible. Report the venue TVTIC per leg in Field 3, and use Field 31 and Field 38 (Package transaction price) with 'NOAP' where a price cannot be derived.",
+      "cites": [
+        "W5:2.43",
+        "W5:2.44",
+        "W5:ANNEX II/part9",
+        "W5:ANNEX II/part10"
+      ]
+    }
+  ],
+  "who_should_care": [
+    {
+      "text": "Investment firms submitting UK transaction reports, especially those trading OTC derivatives, equity swaps, options and package or portfolio trades.",
+      "cites": [
+        "W5:1.11",
+        "W5:2.20",
+        "W5:2.45"
+      ]
+    },
+    {
+      "text": "Firms considering CSSR, whether as sending or receiving firms, and their operations teams who handle allocations.",
+      "cites": [
+        "W5:2.17",
+        "W5:ANNEX II/part5"
+      ]
+    },
+    {
+      "text": "Operators of trading venues and ARMs, for transitional instrument reference data and Article 26(5) reports and updated ARM validation references.",
+      "cites": [
+        "W5:3.8",
+        "W5:Annex 2#4",
+        "W5:Annex C/part2"
+      ]
+    },
+    {
+      "text": "Multi-branch firms, and firms that rely on FCA FIRDS to determine reporting scope.",
+      "cites": [
+        "W5:2.24",
+        "W5:3.14"
+      ]
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2026-11-06",
+      "what": "Consultation closes for comments on CP26/34.",
+      "cites": [
+        "W5:Question 14"
+      ]
+    },
+    {
+      "date": "Q1 2027",
+      "what": "Further FCA consultation on the full Transaction Reporting User Pack.",
+      "cites": [
+        "W5:1.8",
+        "W5:2.46"
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "what": "FCA to publish the final Transaction Reporting User Pack by this date.",
+      "cites": [
+        "W5:1.10"
+      ]
+    },
+    {
+      "date": "2028-03-31",
+      "what": "Start of the window (00:00:00 UTC, to 23:59:59 UTC on 2 April 2028) in which trades may be reported in UK MiFIR format before cutover or in MAR 14 format after it.",
+      "cites": [
+        "W5:3.6",
+        "W5:Annex 2#4"
+      ]
+    },
+    {
+      "date": "2028-04-03",
+      "what": "New regime (MAR 13/14/15) in force from 00:00 UTC. FCA systems switch to the new schema and stop accepting UK MiFIR formats, and corrections from then on must use the MAR 14/15 formats.",
+      "cites": [
+        "W5:1.3",
+        "W5:3.1",
+        "W5:3.12",
+        "W5:Annex 2#4"
+      ]
+    },
+    {
+      "date": "2028-04-04",
+      "what": "Deadline (20:00:00 UTC) for venues to submit MAR 15-format reference data for events on or before 2 April 2028.",
+      "cites": [
+        "W5:Annex 2#4"
+      ]
+    }
+  ],
+  "sources": {
+    "W5:1.10": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 4,
+      "sheet": null,
+      "row": null
+    },
+    "W5:1.11": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 4,
+      "sheet": null,
+      "row": null
+    },
+    "W5:1.3": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 3,
+      "sheet": null,
+      "row": null
+    },
+    "W5:1.8": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 3,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.11": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.12": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.15": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 7,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.16": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 7,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.17": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 7,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.2": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 5,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.20": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 8,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.21": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 8,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.24": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 8,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.25": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 8,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.29": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 9,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.33": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 9,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.34": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 9,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.37": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 10,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.39": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 10,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.4": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 5,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.43": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.44": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.45": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.46": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.6": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 5,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.8": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W5:2.9": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.1": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.12": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 13,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.13": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 13,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.14": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 13,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.4": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.6": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.7": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W5:3.8": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W5:4.11": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 15,
+      "sheet": null,
+      "row": null
+    },
+    "W5:4.19": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 16,
+      "sheet": null,
+      "row": null
+    },
+    "W5:4.4": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 14,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part10": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 79,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part12": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 83,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part2": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 62,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part3": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 64,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part4": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 66,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part5": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 68,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part6": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 70,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part7": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 73,
+      "sheet": null,
+      "row": null
+    },
+    "W5:ANNEX II/part9": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 77,
+      "sheet": null,
+      "row": null
+    },
+    "W5:Annex 2#4": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 44,
+      "sheet": null,
+      "row": null
+    },
+    "W5:Annex C/part2": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 39,
+      "sheet": null,
+      "row": null
+    },
+    "W5:Question 14": {
+      "doc_id": "W5",
+      "doc_title": "FCA CP26/34 - Preparing for the new UK transaction reporting regime (incl. proposed Transaction Reporting User Pack; feedback closed 6 Nov 2026)",
+      "ref": "CP26/34",
+      "url": "https://www.fca.org.uk/publication/consultation/cp26-34.pdf",
+      "page": 16,
+      "sheet": null,
+      "row": null
+    }
+  },
+  "doc_ids": [
+    "W5"
+  ],
+  "created": "2026-12-21",
+  "review": "approved"
+}

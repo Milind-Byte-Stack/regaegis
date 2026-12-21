@@ -1,0 +1,613 @@
+{
+  "title": "FCA PS26/15: UK transaction reporting cut from 65 to 52 fields, new regime live 3 April 2028",
+  "headline": "The FCA has made final MAR 13-15 rules that shrink fields, scope and back-reporting depth, with early relief from 3 August 2026, so reporting teams need to replan logic, controls and validation ahead of the October 2026 draft schema.",
+  "status": "final_rule",
+  "what_changed": [
+    {
+      "text": "Final rules cut transaction report fields from 65 to 52. Removed fields include RTS 22 fields 50, 53, 56 (option type, exercise style, delivery type), 54 (maturity date), 45 (notional currency 2), 61-65 (indicator fields) and the transmission of order indicator.",
+      "cites": [
+        "W4:1.8",
+        "W4:4.38",
+        "W4:4.40",
+        "W4:4.42",
+        "W4:4.47",
+        "W4:4.25"
+      ]
+    },
+    {
+      "text": "Scope narrows to instruments tradeable on UK venues, removing about 7 million EU-only instruments. FX derivatives are excluded (UK EMIR data is the preferred source), as is most corporate event activity; the exclusion is widened to all eligible post-trade risk reduction services.",
+      "cites": [
+        "W4:1.8",
+        "W4:3.7",
+        "W4:3.13",
+        "W4:3.33"
+      ]
+    },
+    {
+      "text": "The default back-reporting period falls from 5 to 3 years, set out in MAR 14.15.4G. The FCA can still require 5 years in exceptional cases.",
+      "cites": [
+        "W4:6.9",
+        "W4:14.15.4"
+      ]
+    },
+    {
+      "text": "FCA FIRDS becomes the 'golden source' for reportability. If an instrument or its underlying is not in FIRDS within 7 working days of execution, there is no obligation to report.",
+      "cites": [
+        "W4:5.14",
+        "W4:14.5.3"
+      ]
+    },
+    {
+      "text": "The FCA is going ahead with Conditional Single-Sided Reporting despite most respondents calling it unworkable. Sending firms now provide 4 information points instead of 10, and CSSR can be used in DEAL and MTCH capacities.",
+      "cites": [
+        "W4:3.22",
+        "W4:3.23",
+        "W4:3.28",
+        "W4:14.10.2"
+      ]
+    },
+    {
+      "text": "Trading venues get lighter duties. They populate a new 'NPEX' code where a natural person made the investment or execution decision for non-reporting firms, and submit reference data only on trigger events. Eleven RTS 23 fields plus currency of nominal value are dropped.",
+      "cites": [
+        "W4:5.4",
+        "W4:5.18",
+        "W4:5.37"
+      ]
+    }
+  ],
+  "fields_and_controls": [
+    {
+      "text": "From October 2026 the FCA will turn off validation rules CON-251, CON-473, CON-500, CON-530, CON-540, CON-452 and CON-370, and amend CON-472 for basket underlyings, to support early adoption.",
+      "cites": [
+        "W4:6.14",
+        "W4:6.14/part2"
+      ]
+    },
+    {
+      "text": "Fields 8 and 17 (country of the branch for buyer/seller) are replaced by Boolean client indicator fields. Field 5 is renamed 'Executing entity is a transaction reporting firm'.",
+      "cites": [
+        "W4:4.51",
+        "W4:4.9",
+        "W4:Annex 1#5/part3"
+      ]
+    },
+    {
+      "text": "Field 37 'Package identifier' replaces the complex trade component id and should mirror the UK EMIR package identifier where possible. A new package transaction price field allows 'NOAP' where a price cannot be derived.",
+      "cites": [
+        "W4:4.54",
+        "W4:4.55",
+        "W4:4.60",
+        "W4:Annex 1#5/part6"
+      ]
+    },
+    {
+      "text": "A new rule (MAR 14.13.33R) requires trading capacity to be consistent with the buyer/seller fields: under DEAL the executing entity's LEI must appear, and under AOTC/MTCH it must not. Firms must also use an existing trust LEI before falling back to beneficiary identifiers.",
+      "cites": [
+        "W4:14.13.33",
+        "W4:4.28",
+        "W4:4.14"
+      ]
+    },
+    {
+      "text": "New value options: 'NOAP' in strike price where it cannot be determined, and 'DEAU' in the execution decision field where the firm provides DEA. The existing CCP LEI practice for undisclosed counterparties is codified, with no process change needed.",
+      "cites": [
+        "W4:4.46",
+        "W4:4.52",
+        "W4:4.21"
+      ]
+    },
+    {
+      "text": "New guidance (MAR 14.15.5G) expects a proportionate incident management framework covering triage, root cause, remediation, escalation and notification, with no materiality threshold for breach notifications. The new schema will be backwards compatible, and the trade date will decide which validation rules apply.",
+      "cites": [
+        "W4:14.15.5",
+        "W4:4.66",
+        "W4:6.9"
+      ]
+    }
+  ],
+  "who_should_care": [
+    {
+      "text": "Investment firms and third-country firms' UK establishments that report transactions. UK branches of third-country firms not reporting under UK EMIR must keep reporting FX derivatives during the transition.",
+      "cites": [
+        "W4:1.1",
+        "W4:3.13",
+        "W4:4.9"
+      ]
+    },
+    {
+      "text": "UK trading venue operators that report under MAR 14.8 and submit instrument reference data to FCA FIRDS.",
+      "cites": [
+        "W4:5.4",
+        "W4:5.15",
+        "W4:5.18"
+      ]
+    },
+    {
+      "text": "ARMs, vendors and data governance teams that must update schemas, validation and data lineage.",
+      "cites": [
+        "W4:1.1",
+        "W4:6.11"
+      ]
+    },
+    {
+      "text": "Sell-side firms weighing whether to act as CSSR receiving firms, and buy-side firms sending data to them, given the split responsibility for data quality.",
+      "cites": [
+        "W4:3.23",
+        "W4:3.27",
+        "W4:14.12.1",
+        "W4:14.12.2"
+      ]
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2026-07-30",
+      "what": "FCA Board makes instrument FCA 2026/52.",
+      "cites": [
+        "W4:Annex 1#4/part2"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "what": "Implementation period starts with flexible supervision in listed areas; the 3-year back-reporting expectation applies immediately.",
+      "cites": [
+        "W4:6.13",
+        "W4:6.14"
+      ]
+    },
+    {
+      "date": "October 2026",
+      "what": "FCA publishes draft schema, validation rules and the new Transaction Reporting User Pack, relaxes some validation rules, and gives an update on FIRDS handling of EU instrument data.",
+      "cites": [
+        "W4:1.18",
+        "W4:6.14",
+        "W4:3.7"
+      ]
+    },
+    {
+      "date": "Before April 2028",
+      "what": "FCA may stop FCA FIRDS ingesting EU instrument reference data; firms would then need to update processes to avoid rejections.",
+      "cites": [
+        "W4:3.7"
+      ]
+    },
+    {
+      "date": "2028-04-03",
+      "what": "New MAR 13, MAR 14 and MAR 15 regime comes into force.",
+      "cites": [
+        "W4:1.19",
+        "W4:Annex 1#4/part2"
+      ]
+    }
+  ],
+  "sources": {
+    "W4:1.1": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 4,
+      "sheet": null,
+      "row": null
+    },
+    "W4:1.18": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W4:1.19": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 6,
+      "sheet": null,
+      "row": null
+    },
+    "W4:1.8": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 5,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.10.2": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 99,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.12.1": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 100,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.12.2": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 101,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.13.33": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 107,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.15.4": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 110,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.15.5": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 110,
+      "sheet": null,
+      "row": null
+    },
+    "W4:14.5.3": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 97,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.13": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.22": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 14,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.23": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 15,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.27": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 15,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.28": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 15,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.33": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 17,
+      "sheet": null,
+      "row": null
+    },
+    "W4:3.7": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 10,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.14": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 24,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.21": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 26,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.25": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 27,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.28": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 28,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.38": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 30,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.40": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 30,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.42": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 31,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.46": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 32,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.47": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 32,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.51": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 33,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.52": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 33,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.54": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 34,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.55": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 34,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.60": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 35,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.66": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 36,
+      "sheet": null,
+      "row": null
+    },
+    "W4:4.9": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 23,
+      "sheet": null,
+      "row": null
+    },
+    "W4:5.14": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 39,
+      "sheet": null,
+      "row": null
+    },
+    "W4:5.15": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 39,
+      "sheet": null,
+      "row": null
+    },
+    "W4:5.18": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 40,
+      "sheet": null,
+      "row": null
+    },
+    "W4:5.37": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 43,
+      "sheet": null,
+      "row": null
+    },
+    "W4:5.4": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 37,
+      "sheet": null,
+      "row": null
+    },
+    "W4:6.11": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 48,
+      "sheet": null,
+      "row": null
+    },
+    "W4:6.13": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 48,
+      "sheet": null,
+      "row": null
+    },
+    "W4:6.14": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 48,
+      "sheet": null,
+      "row": null
+    },
+    "W4:6.14/part2": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 50,
+      "sheet": null,
+      "row": null
+    },
+    "W4:6.9": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 47,
+      "sheet": null,
+      "row": null
+    },
+    "W4:Annex 1#4/part2": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 68,
+      "sheet": null,
+      "row": null
+    },
+    "W4:Annex 1#5/part3": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 116,
+      "sheet": null,
+      "row": null
+    },
+    "W4:Annex 1#5/part6": {
+      "doc_id": "W4",
+      "doc_title": "FCA PS26/15 - Improving the UK transaction reporting regime",
+      "ref": "",
+      "url": "https://www.fca.org.uk/publication/policy/ps26-15.pdf",
+      "page": 123,
+      "sheet": null,
+      "row": null
+    }
+  },
+  "doc_ids": [
+    "W4"
+  ],
+  "created": "2026-12-21",
+  "review": "approved"
+}

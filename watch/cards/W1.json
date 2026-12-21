@@ -1,0 +1,450 @@
+{
+  "title": "ESMA Final Report: one 'report once' regime for MiFIR, EMIR and SFTR, plus eight interim fixes",
+  "headline": "ESMA recommends replacing the separate MiFIR, EMIR and SFTR reporting regimes with one integrated framework by around H2 2031, and proposes near-term relief on dual-sided reconciliation, intragroup notifications and low-value MiFIR reporting.",
+  "status": "recommendation",
+  "what_changed": [
+    {
+      "text": "Long-term Level 1 recommendation (Scenario 2a): a single integrated 'report once' framework across MiFIR, EMIR and SFTR, with modular templates. TRs and ARMs would merge into one single type of reporting infrastructure. ESMA does not yet recommend a specific implementation model and rejects the intermediate Scenario 1a variants.",
+      "cites": [
+        "W1:para 87",
+        "W1:para 81",
+        "W1:para 84",
+        "W1:5.2.9/part2"
+      ]
+    },
+    {
+      "text": "Level 1 recommendation #1: expand mandatory delegated reporting so the FC reports for both sides in FC-NFC trades under EMIR Article 9(1a) and SFTR Article 4(3). FC-FC and NFC-NFC arrangements would be defined later at Level 2/3, and full single-sided reporting was not retained.",
+      "cites": [
+        "W1:5.2.1/part4",
+        "W1:5.2.1/part2",
+        "W1:5.2.1/part5"
+      ]
+    },
+    {
+      "text": "Level 1 recommendation #2: replace multiple NCA notifications for the EMIR Article 9 intragroup exemption with a single EU-level submission, effective on acknowledgement of a complete notification. Reporting of net aggregated positions at parent level would move from weekly to monthly.",
+      "cites": [
+        "W1:5.2.2/part2",
+        "W1:7.4.3"
+      ]
+    },
+    {
+      "text": "ESMA intends to cut the default MiFIR back-reporting horizon for historical corrections from five to three years. NCAs could still request up to five years in targeted cases, and the five-year record-keeping obligation stays.",
+      "cites": [
+        "W1:5.2.3",
+        "W1:7.4.4"
+      ]
+    },
+    {
+      "text": "ESMA intends targeted MiFIR RTS 22 Article 2(5) exemptions. These would cover fund unit creation and redemption by fund managers, non-material corporate actions (IPOs, takeovers, placings and debt issuance stay reportable) and a single employee share plan threshold (e.g. €2,000 cumulative monthly).",
+      "cites": [
+        "W1:5.2.4",
+        "W1:7.4.5"
+      ]
+    },
+    {
+      "text": "Level 3 change planned for SFTR: SFTs whose opening leg fails to settle before the T+1 reporting deadline would be excluded from reporting and lifecycle reporting.",
+      "cites": [
+        "W1:5.2.8",
+        "W1:7.4.9"
+      ]
+    }
+  ],
+  "fields_and_controls": [
+    {
+      "text": "NCAs would deprioritise supervisory action on optional fields RTS 22 F32 (Derivative notional increase/decrease), F50 (Option type), F53 (Option exercise style) and F62 (Short selling indicator). The same applies to RTS 23 F23 (Seniority of the bond), F30 (Option type) and F33 (Option exercise style). No schema changes are needed.",
+      "cites": [
+        "W1:5.2.5"
+      ]
+    },
+    {
+      "text": "Deprioritisation of RTS 22 F63 (OTC post-trade indicator) is limited to the values LRGS, ILQD and SIZE, which no longer align with revised RTS 2 deferral flags. Firms may keep existing arrangements where changing them is disproportionate.",
+      "cites": [
+        "W1:5.2.5",
+        "W1:7.4.6"
+      ]
+    },
+    {
+      "text": "ESMA plans a coordinated supervisory approach on reconciling EMIR field 2.16 'Name of the underlying index', a free-text field. It will also keep monitoring pairing and matching rates and tolerance levels; the current reconciliation framework applies in full meanwhile.",
+      "cites": [
+        "W1:5.2.6",
+        "W1:7.4.7"
+      ]
+    },
+    {
+      "text": "TR reconciliation would be removed where reporting is delegated. Firms would still need proportionate pre-reporting data exchange and internal controls by both sides, and EMIR Article 11 portfolio reconciliation remains.",
+      "cites": [
+        "W1:5.2.1",
+        "W1:5.2.1/part2",
+        "W1:5.2.1/part4"
+      ]
+    },
+    {
+      "text": "ESMA will review the EMIR Errors and Omissions notification framework, its materiality thresholds and Level 3 guidance to cut the cost of continuous assessment and documentation.",
+      "cites": [
+        "W1:5.2.7",
+        "W1:7.4.8"
+      ]
+    }
+  ],
+  "who_should_care": [
+    {
+      "text": "Financial counterparties trading with NFCs under EMIR and SFTR, who would report for both sides and carry sole legal liability. NFCs are about 55% of reporting entities.",
+      "cites": [
+        "W1:5.2.1/part3",
+        "W1:5.2.1/part4"
+      ]
+    },
+    {
+      "text": "MiFIR transaction reporting teams at investment firms, affected by the RTS 22 exemptions, deprioritised fields and the shorter back-reporting horizon.",
+      "cites": [
+        "W1:5.2.3",
+        "W1:5.2.4",
+        "W1:5.2.5"
+      ]
+    },
+    {
+      "text": "Corporate groups, especially non-financial ones, relying on the EMIR intragroup exemption across several Member States.",
+      "cites": [
+        "W1:5.2.2"
+      ]
+    },
+    {
+      "text": "TRs, ARMs and other market infrastructures, which face merger into a single type of reporting infrastructure. The CBA suggests they may face higher costs rather than savings.",
+      "cites": [
+        "W1:para 81",
+        "W1:para 42",
+        "W1:para 50"
+      ]
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2026-07-02",
+      "what": "ESMA publishes the Final Report and press release.",
+      "cites": [
+        "W1:p1",
+        "W2:p1"
+      ]
+    },
+    {
+      "date": "2027",
+      "what": "Foreseen EU transition to T+1 settlement, taken into account for the SFTR settlement-fail measure.",
+      "cites": [
+        "W1:5.2.8"
+      ]
+    },
+    {
+      "date": "2028-03-29",
+      "what": "MiFIR Article 26(11) deadline for ESMA's report to the Commission on integrating transaction reporting.",
+      "cites": [
+        "W1:para 11#2"
+      ]
+    },
+    {
+      "date": "mid-2028",
+      "what": "Optimistic target for completing the Level 1 changes.",
+      "cites": [
+        "W1:5.2.9/part3"
+      ]
+    },
+    {
+      "date": "mid-2029",
+      "what": "ESMA could complete the integrated Level 2 template.",
+      "cites": [
+        "W1:5.2.9/part3"
+      ]
+    },
+    {
+      "date": "mid-2030",
+      "what": "IT development phase could be concluded.",
+      "cites": [
+        "W1:5.2.9/part3"
+      ]
+    },
+    {
+      "date": "H2 2031",
+      "what": "Fully integrated 'report once' solution could be in place, allowing 12-18 months' lead time for firms.",
+      "cites": [
+        "W1:5.2.9/part3"
+      ]
+    }
+  ],
+  "sources": {
+    "W1:5.2.1": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 34,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.1/part2": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 35,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.1/part3": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 36,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.1/part4": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 38,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.1/part5": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 39,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.2": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 40,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.2/part2": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 41,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.3": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 42,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.4": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 43,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.5": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 44,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.6": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 46,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.7": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 47,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.8": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 48,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.9/part2": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 51,
+      "sheet": null,
+      "row": null
+    },
+    "W1:5.2.9/part3": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 52,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.3": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 65,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.4": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 65,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.5": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 66,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.6": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 67,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.7": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 67,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.8": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 68,
+      "sheet": null,
+      "row": null
+    },
+    "W1:7.4.9": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 68,
+      "sheet": null,
+      "row": null
+    },
+    "W1:p1": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 1,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 11#2": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 54,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 42": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 17,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 50": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 20,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 81": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 27,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 84": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 28,
+      "sheet": null,
+      "row": null
+    },
+    "W1:para 87": {
+      "doc_id": "W1",
+      "doc_title": "ESMA Final Report - simplification of financial transaction reporting (\"report once\")",
+      "ref": "ESMA12-1406959660-3235",
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-07/ESMA12-1406959660-3235_Final_Report_on_the_Call_for_Evidence_on_a_comprehensive_approach_for_the_simplification_of_financial_transaction_reporting.pdf",
+      "page": 29,
+      "sheet": null,
+      "row": null
+    },
+    "W2:p1": {
+      "doc_id": "W2",
+      "doc_title": "ESMA press release on W1",
+      "ref": "",
+      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-identifies-eu1-billion-potential-annual-savings-simplifying-eu",
+      "page": 1,
+      "sheet": null,
+      "row": null
+    }
+  },
+  "doc_ids": [
+    "W1",
+    "W2"
+  ],
+  "created": "2026-12-21",
+  "review": "approved"
+}

@@ -1,0 +1,513 @@
+{
+  "title": "ESMA shelves RTS 22 and RTS 24 amendments, pivots to cross-regime reporting overhaul",
+  "headline": "No new MiFIR transaction or order book fields are coming from this review, so reporting teams keep running on the current RTS 22 and RTS 24 while ESMA consults on a wider MiFIR, EMIR and SFTR simplification.",
+  "status": "report",
+  "what_changed": [
+    {
+      "text": "ESMA's Final Report proposes no changes to RTS 22 (transaction reporting) or RTS 24 (order book data) and sends no draft RTS to the European Commission. It only summarises responses to the October 2024 consultation.",
+      "cites": [
+        "W3:3.4.1",
+        "W3:para 8",
+        "W3:para 345"
+      ]
+    },
+    {
+      "text": "The current regime stays in place. Until revised RTSs apply, the pre-review Level 1 rules together with the existing RTS 22 and RTS 24 continue to apply, as set out in ESMA's March 2024 public statement.",
+      "cites": [
+        "W3:para 9"
+      ]
+    },
+    {
+      "text": "ESMA has published a Call for Evidence alongside the report on integrating, streamlining and simplifying MiFIR, EMIR and SFTR reporting. This brings forward a Level 1 mandate to assess more integrated transaction reporting by March 2028.",
+      "cites": [
+        "W3:para 6",
+        "W3:para 7"
+      ]
+    },
+    {
+      "text": "Respondents largely opposed several consulted proposals, which are not being taken forward: a TIC for off-venue trades, a TVTIC for non-EEA venues, a Chain Identifier and a switch from XML to JSON. ESMA called the non-EEA TIC impractical and burdensome.",
+      "cites": [
+        "W3:para 98",
+        "W3:para 103",
+        "W3:para 111",
+        "W3:para 137",
+        "W3:para 299"
+      ]
+    },
+    {
+      "text": "ESMA gave views on the scope of the revised Art. 26(2). OTC derivatives that are voluntarily cleared, or that are intended to be cleared, count as 'centrally cleared' under Art. 8a(2). Instruments whose underlying is a basket of venue-traded instruments remain in scope.",
+      "cites": [
+        "W3:para 15",
+        "W3:para 22"
+      ]
+    },
+    {
+      "text": "A proof of concept found that transaction data could reliably feed transparency calculations. ESMA has suspended FITRS data-quality work to prioritise transaction data and expects no extra cost for investment firms.",
+      "cites": [
+        "W3:para 302",
+        "W3:para 307",
+        "W3:para 311",
+        "W3:para 313"
+      ]
+    }
+  ],
+  "fields_and_controls": [
+    {
+      "text": "Proposed new or changed fields will not go ahead under this review. These include an Effective date field aligned with EMIR field 43, an entity-subject-to-reporting field, Client category, Validity Timestamp, and removal of the Short Selling Indicator.",
+      "cites": [
+        "W3:para 43",
+        "W3:para 53",
+        "W3:para 248",
+        "W3:para 271",
+        "W3:para 345"
+      ]
+    },
+    {
+      "text": "TVTIC (field 3) stays as is. Respondents generally supported making the TVTIC mandatory when field 36 carries a valid venue MIC. ESMA notes a past assessment found EU venues' TVTIC generation sound for reconciliation.",
+      "cites": [
+        "W3:para 75",
+        "W3:para 88",
+        "W3:para 102"
+      ]
+    },
+    {
+      "text": "The ISIN in field 41 remains mandatory even where a DTI is available, because ESMA's systems reconcile transaction reports with FIRDS reference data via the ISIN. Instrument fields 42-56 are still not needed where the ISIN's reference data is in FIRDS.",
+      "cites": [
+        "W3:para 216",
+        "W3:para 232"
+      ]
+    },
+    {
+      "text": "Reporting stays in the ISO 20022 XML format; no change to JSON is proposed for RTS 22.",
+      "cites": [
+        "W3:para 294",
+        "W3:para 299"
+      ]
+    },
+    {
+      "text": "ESMA's Data Quality Engagement Framework applies targeted tests to MiFIR Art. 26 transaction data, which ESMA will work through with competent authorities.",
+      "cites": [
+        "W3:para 311"
+      ]
+    },
+    {
+      "text": "ESMA may issue Level 3 clarifications under the current RTS 22. These cover Art. 4 order transmission when dealing on own account (field 25) and Art. 7 identification of portfolio and fund managers as buyer/seller (fields 7/16), not as decision makers.",
+      "cites": [
+        "W3:para 225",
+        "W3:para 226",
+        "W3:para 231"
+      ]
+    }
+  ],
+  "who_should_care": [
+    {
+      "text": "MiFIR transaction reporting teams at investment firms, who can pause build work on new RTS 22 fields and identifiers.",
+      "cites": [
+        "W3:para 8",
+        "W3:para 345"
+      ]
+    },
+    {
+      "text": "Trading venues and ARMs, given that the TVTIC, RTS 24 order book format and field changes, and the JSON move are all on hold.",
+      "cites": [
+        "W3:para 102",
+        "W3:para 299",
+        "W3:para 331",
+        "W3:para 345"
+      ]
+    },
+    {
+      "text": "Heads of regulatory reporting covering MiFIR, EMIR and SFTR, who should respond to the parallel Call for Evidence on simplification.",
+      "cites": [
+        "W3:para 3",
+        "W3:para 7"
+      ]
+    },
+    {
+      "text": "Firms reporting in both the UK and the EU, which raised the risk of EU-UK divergence in fields and validation rules.",
+      "cites": [
+        "W3:para 28",
+        "W3:para 161",
+        "W3:para 174"
+      ]
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2024-03-08",
+      "what": "Revised MiFIR and MiFID II texts published in the Official Journal.",
+      "cites": [
+        "W3:para 1"
+      ]
+    },
+    {
+      "date": "March 2024",
+      "what": "ESMA public statement confirming that the pre-review Level 1 rules plus the current RTS 22 and RTS 24 apply until revised RTSs take effect.",
+      "cites": [
+        "W3:para 9"
+      ]
+    },
+    {
+      "date": "October 2024",
+      "what": "ESMA consultation on amending RTS 22 and RTS 24 launched.",
+      "cites": [
+        "W3:para 1"
+      ]
+    },
+    {
+      "date": "2025-06-23",
+      "what": "Final Report published, with no amendments to RTS 22 or RTS 24; Call for Evidence published in parallel.",
+      "cites": [
+        "W3:p1",
+        "W3:para 7"
+      ]
+    },
+    {
+      "date": "March 2028",
+      "what": "Deadline for ESMA's report on integrating transaction reporting across MiFIR, EMIR and SFTR.",
+      "cites": [
+        "W3:para 6"
+      ]
+    }
+  ],
+  "sources": {
+    "W3:3.4.1": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 7,
+      "sheet": null,
+      "row": null
+    },
+    "W3:p1": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 1,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 1": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 102": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 32,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 103": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 32,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 111": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 33,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 137": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 39,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 15": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 15,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 161": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 44,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 174": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 48,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 216": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 56,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 22": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 16,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 225": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 57,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 226": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 58,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 231": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 59,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 232": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 59,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 248": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 62,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 271": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 71,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 28": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 18,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 294": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 75,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 299": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 76,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 3": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 11,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 302": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 77,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 307": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 78,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 311": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 78,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 313": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 79,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 331": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 82,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 345": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 86,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 43": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 22,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 53": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 23,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 6": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 7": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 75": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 27,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 8": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 12,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 88": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 29,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 9": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 13,
+      "sheet": null,
+      "row": null
+    },
+    "W3:para 98": {
+      "doc_id": "W3",
+      "doc_title": "ESMA Final Report on RTS 22 and RTS 24 (changes put on hold)",
+      "ref": "ESMA12-2121844265-4779",
+      "url": "https://www.esma.europa.eu/sites/default/files/2025-06/ESMA12-2121844265-4779_Final_Report_on_RTS_22_and_24.pdf",
+      "page": 31,
+      "sheet": null,
+      "row": null
+    }
+  },
+  "doc_ids": [
+    "W3"
+  ],
+  "created": "2026-12-21",
+  "review": "approved"
+}
