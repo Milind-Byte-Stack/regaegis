@@ -251,12 +251,9 @@ def link_citations(text: str, order: dict[str, tuple[int, str]]) -> str:
         parts = [p.strip() for p in re.split(r"[;,]\s*(?=[A-Z]\d+:)", m.group(1))]
         if not all(ID_RE.match(p) for p in parts):
             return m.group(0)
-        out = []
-        for p in parts:
-            if p in order:
-                n, url = order[p]
-                out.append(f'<a class="cite" href="{esc(url)}" target="_blank" title="{esc(p)}">{n}</a>')
-        return "".join(out)
+        found = sorted((order[p][0], order[p][1], p) for p in dict.fromkeys(parts) if p in order)
+        return "".join(f'<a class="cite" href="{esc(url)}" target="_blank" title="{esc(p)}">{n}</a>'
+                       for n, url, p in found)
     return CITE_RE.sub(rep, text)
 
 
