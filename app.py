@@ -276,6 +276,7 @@ def show_answer(q: str) -> None:
         # number sources in the order the answer first cites them
         seen = [m for m in re.findall(r"[A-Z]\d+:[^\[\];,]+", r.answer)]
         pos = {sid: i for i, sid in enumerate(dict.fromkeys(x.strip() for x in seen))}
+        r.sources = list({s["id"]: s for s in r.sources}.values())  # one entry per section
         r.sources.sort(key=lambda s: pos.get(s["id"], len(pos)))
         order = {s["id"]: (i, s.get("url", "")) for i, s in enumerate(r.sources, start=1)}
         n = len(r.sources)
@@ -287,15 +288,16 @@ def show_answer(q: str) -> None:
             st.markdown('<div class="ra-older">This answer relies on an older source (parts pre-date EMIR REFIT). '
                         'Check it against the current guidelines.</div>', unsafe_allow_html=True)
         st.markdown('<div class="ra-sec" style="margin-top:26px">Sources</div>', unsafe_allow_html=True)
+        blocks = []
         for i, s in enumerate(r.sources, start=1):
             ref = f' <span class="ra-ref">{esc(s["ref"])}</span>' if s.get("ref") else ""
-            st.markdown(f"""
-<div class="ra-src"><div class="ra-src-n">{i}</div><div class="ra-src-body">
+            blocks.append(f"""<div class="ra-src"><div class="ra-src-n">{i}</div><div class="ra-src-body">
   <div class="ra-src-title">{esc(s['doc_title'])}{ref}</div>
   <div class="ra-src-loc">{esc(s['id'])} · {esc(location(s))}</div>
   <div class="ra-src-q">“{esc(s['quote'])}”</div>
   <a class="open" href="{esc(s['url'])}" target="_blank">Open the official document ↗</a>
-</div></div>""", unsafe_allow_html=True)
+</div></div>""")
+        st.markdown("".join(blocks), unsafe_allow_html=True)  # one element, so no stale copies on rerun
     else:
         st.markdown('<div class="ra-status no">Not covered by the sources</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="ra-notcovered">{esc(NOT_COVERED)}</div>', unsafe_allow_html=True)
