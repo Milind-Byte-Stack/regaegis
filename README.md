@@ -1,10 +1,12 @@
-# RegAegis — EMIR & MiFIR copilot
+# REGAEGIS — EMIR & MiFIR copilot
 
 **Every answer cited, every change caught.**
 
-RegAegis answers field-level EMIR and MiFIR reporting questions and tracks what is changing, with every answer tied to an official ESMA or FCA source.
+*Reg* (regulation) + *Aegis* (the shield of Greek myth): a shield for regulatory reporting teams.
 
-- **Ask:** type a question like *"How should the valuation be reported for a cleared IRS?"* and get a plain-English answer that quotes and links the exact validation rule, guideline paragraph or Q&A. If the sources don't cover it, RegAegis says so instead of guessing.
+REGAEGIS answers field-level EMIR and MiFIR reporting questions and tracks what is changing, with every answer tied to an official ESMA or FCA source.
+
+- **Ask:** type a question like *"How should the valuation be reported for a cleared IRS?"* and get a plain-English answer that quotes and links the exact validation rule, guideline paragraph or Q&A. If the sources don't cover it, REGAEGIS says so instead of guessing.
 - **Watch:** one-screen summary cards of new ESMA and FCA publications on transaction and trade reporting: what changed, which fields and controls it touches, who should care, and the key dates. A person reviews every card before it is published.
 
 > Not legal or compliance advice. Always check the cited source.
@@ -18,7 +20,7 @@ Tested against 20 known-answer questions (MiFIR, EMIR REFIT, UK PS26/15, and two
 
 **18 of 20 correct and properly cited** (17 Dec 2026, each answer marked by hand).
 
-The two misses ask for the total number of fields in an RTS 22 report (65) and an EMIR REFIT report (203). The sources list the fields as numbered tables but never state the total, so RegAegis declined rather than count or guess. Questions are in [`tests/questions.yaml`](tests/questions.yaml).
+The two misses ask for the total number of fields in an RTS 22 report (65) and an EMIR REFIT report (203). The sources list the fields as numbered tables but never state the total, so REGAEGIS declined rather than count or guess. Questions are in [`tests/questions.yaml`](tests/questions.yaml).
 
 ## Guardrails
 

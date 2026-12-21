@@ -1,4 +1,4 @@
-# RegAegis — 3-minute demo video script
+# REGAEGIS — 3-minute demo video script
 
 Record the screen with the app open (`streamlit run app.py`), browser zoomed to 125% so text is readable on a phone. Speak over it; no need to show your face. Windows: press **Win + Alt + R** (Xbox Game Bar) to record, or use the Snipping Tool's video mode.
 
@@ -8,19 +8,19 @@ Run each question once before recording so you know what comes back, then record
 
 **0:00–0:20 — The problem (Ask tab open, empty)**
 
-> "ESMA says EU firms could save up to a billion euros a year by simplifying transaction reporting, and the FCA has just cut UK reporting from 65 fields to 52. If you work in regulatory reporting, the rulebook is moving under your feet. So I built RegAegis: an EMIR and MiFIR copilot where every answer is cited and every change is caught."
+> "ESMA says EU firms could save up to a billion euros a year by simplifying transaction reporting, and the FCA has just cut UK reporting from 65 fields to 52. If you work in regulatory reporting, the rulebook is moving under your feet. So I built REGAEGIS: an EMIR and MiFIR copilot where every answer is cited and every change is caught."
 
 **0:20–1:10 — Ask (field-level question)**
 
 Click the example *"How should the valuation be reported for a cleared IRS?"*, then **Ask**.
 
-> "I ask a question the way I would on the desk. RegAegis searches the ESMA guidelines, validation rules and Q&As, and answers only from them."
+> "I ask a question the way I would on the desk. REGAEGIS searches the ESMA guidelines, validation rules and Q&As, and answers only from them."
 
 When the answer appears, point at a citation, open one source in **Sources**:
 
 > "Every line is tied to a source: here, the EMIR REFIT validation rule that says field 2.24 must be CCPV when the trade is cleared, and the guideline paragraph on daily valuation. One click takes me to the official document."
 
-Open **How RegAegis searched**:
+Open **How REGAEGIS searched**:
 
 > "If the first search misses, it searches again with better terms, so it can find a rule phrased differently from my question."
 

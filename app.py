@@ -1,10 +1,13 @@
 """RegAegis app: Ask and Watch tabs.
 
 Run from the repo folder:   streamlit run app.py
+(On Windows, if `streamlit` isn't found:   python -m streamlit run app.py)
 """
 from __future__ import annotations
 
+import html
 import json
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -14,18 +17,196 @@ from ask.search import location
 
 ROOT = Path(__file__).resolve().parent
 CARDS = ROOT / "watch" / "cards"
-STATUS_LABEL = {"final_rule": "Final rule", "consultation": "Consultation", "recommendation": "Recommendation",
-                "report": "Report", "news": "News"}
+STATUS = {  # label, css class
+    "final_rule": ("Final rule", "s-final"),
+    "consultation": ("Consultation", "s-consult"),
+    "recommendation": ("Recommendation", "s-rec"),
+    "report": ("Report", "s-report"),
+    "news": ("News", "s-report"),
+}
 EXAMPLES = [
     "How should the valuation be reported for a cleared IRS?",
     "When should the transmission of order indicator be set to true?",
     "What is the deadline for submitting a MiFIR transaction report?",
     "What does FCA PS26/15 change in UK transaction reporting?",
 ]
+CITE_RE = re.compile(r"\[([^\[\]]+)\]")
+ID_RE = re.compile(r"^[A-Z]\d+:")
 
-st.set_page_config(page_title="RegAegis — EMIR & MiFIR copilot", page_icon="🛡️", layout="wide")
-st.title("🛡️ RegAegis — EMIR & MiFIR copilot")
-st.caption("Every answer cited, every change caught.")
+SHIELD = """<svg width="44" height="50" viewBox="0 0 44 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M22 1 L42 8 V23 C42 36 33 45 22 49 C11 45 2 36 2 23 V8 Z" fill="#C9A45C"/>
+<path d="M22 5 L38 10.5 V23 C38 34 30.5 41.5 22 45 C13.5 41.5 6 34 6 23 V10.5 Z" fill="#0B2545"/>
+<path d="M14 24.5 L19.5 30 L30.5 18" stroke="#C9A45C" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+  --navy: #0B2545; --navy-2: #13315C; --ink: #1A2332; --muted: #5B6778; --line: #DDE3EA;
+  --paper: #FFFFFF; --bg: #F4F6F9; --gold: #C9A45C; --gold-soft: #F6EFDF;
+  --teal: #1D6E6A; --amber: #A86B00; --amber-soft: #FFF5E0; --green: #1E6B3A;
+}
+html, body, .stMarkdown, .stMarkdown p, .stMarkdown li, input, button p, label p, [data-testid="stExpander"] summary p { font-family: 'Inter', system-ui, sans-serif; }
+.stApp { background: var(--bg); }
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer { display: none !important; }
+.block-container { max-width: 1180px; padding-top: 1.4rem; padding-bottom: 3rem; }
+
+/* ---------- masthead ---------- */
+.ra-mast { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); border-radius: 14px;
+  padding: 26px 32px 22px; color: #fff; border-bottom: 4px solid var(--gold); margin-bottom: 8px; }
+.ra-brand { display: flex; align-items: center; gap: 16px; }
+.ra-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; letter-spacing: 4px; line-height: 1.1; }
+.ra-sub { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #C8D3E2; margin-top: 4px; }
+.ra-meaning { color: #C8D3E2; font-size: 14px; margin-top: 14px; }
+.ra-meaning b { color: #fff; font-weight: 600; }
+.ra-tag { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; color: var(--gold); font-size: 17px; margin-top: 14px; }
+.ra-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.ra-meta span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; color: #E6ECF4; }
+.ra-meta b { color: #fff; font-weight: 600; }
+
+/* ---------- tabs ---------- */
+.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid var(--line); }
+.stTabs [data-baseweb="tab"] { font-weight: 600; font-size: 15px; padding: 10px 18px; color: var(--muted); }
+.stTabs [aria-selected="true"] { color: var(--navy) !important; }
+.stTabs [data-baseweb="tab-highlight"] { background: var(--gold); height: 3px; }
+
+.ra-intro { color: var(--muted); font-size: 15px; margin: 6px 0 14px; }
+.ra-label { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px; }
+
+/* example questions */
+.st-key-examples button { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  color: var(--ink); text-align: left; justify-content: flex-start; min-height: 72px; font-size: 13.5px; border-radius: 8px; }
+.st-key-examples button:hover { border-color: var(--navy); color: var(--navy); background: #FAFBFD; }
+.st-key-examples button p { text-align: left; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
+.st-key-examples button div { overflow: visible; }
+
+/* question box + primary button */
+.stTextInput input { background: var(--paper); border-radius: 8px; font-size: 15.5px; padding: 12px 14px; }
+.stTextInput label p { font-weight: 600; color: var(--ink); }
+button[kind="primary"] { background: var(--navy); border: 1px solid var(--navy); border-radius: 8px; padding: 0 26px; font-weight: 600; }
+button[kind="primary"]:hover { background: var(--navy-2); border-color: var(--navy-2); }
+
+/* ---------- answer ---------- */
+.ra-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; border-radius: 999px;
+  padding: 5px 12px; margin: 14px 0 10px; }
+.ra-status.ok { background: #E7F3EC; color: var(--green); }
+.ra-status.no { background: var(--amber-soft); color: var(--amber); }
+.st-key-answer { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--navy);
+  border-radius: 10px; padding: 20px 26px 12px; }
+.st-key-answer p, .st-key-answer li { font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+.st-key-answer strong { color: var(--navy); }
+a.cite { display: inline-block; min-width: 20px; padding: 0 6px; margin: 0 1px; border-radius: 5px; background: var(--gold-soft);
+  border: 1px solid #E5D3A8; color: #7A5A17 !important; font-size: 11.5px; font-weight: 700; text-decoration: none !important;
+  line-height: 18px; text-align: center; vertical-align: 2px; }
+a.cite:hover { background: var(--gold); color: #fff !important; }
+.ra-notcovered { background: var(--amber-soft); border: 1px solid #F0D9A8; border-left: 4px solid var(--amber); border-radius: 10px;
+  padding: 18px 22px; color: #5C3F00; font-size: 15.5px; }
+.ra-older { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 10px 16px; border-radius: 8px;
+  color: #5C3F00; font-size: 14px; margin-top: 12px; }
+
+.ra-src { display: flex; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 18px; margin-bottom: 10px; }
+.ra-src-n { flex: 0 0 28px; height: 28px; border-radius: 6px; background: var(--navy); color: #fff; font-weight: 700;
+  font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.ra-src-body { flex: 1; min-width: 0; }
+.ra-src-title { font-weight: 600; color: var(--ink); font-size: 14.5px; }
+.ra-src-loc { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ra-src-q { border-left: 3px solid var(--gold); background: #FBFAF6; padding: 8px 12px; margin: 10px 0 8px; font-size: 13.5px;
+  color: #34404F; font-style: italic; border-radius: 0 6px 6px 0; }
+.ra-src a.open { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: none; }
+.ra-src a.open:hover { text-decoration: underline; }
+
+/* ---------- watch ---------- */
+.ra-summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.ra-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; min-width: 150px; }
+.ra-stat b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; color: var(--navy); line-height: 1.1; }
+.ra-stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+.ra-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 22px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(11,37,69,.04), 0 6px 18px rgba(11,37,69,.05); }
+.ra-card-top { display: flex; align-items: center; gap: 10px; padding: 12px 26px; background: #F8FAFC; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.ra-reg { font-weight: 700; letter-spacing: 1.5px; font-size: 12px; color: var(--navy); }
+.ra-ref { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+.ra-pill { font-size: 11.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border-radius: 4px; padding: 3px 9px; }
+.s-final { background: var(--navy); color: #fff; }
+.s-consult { background: var(--amber-soft); color: var(--amber); border: 1px solid #F0D9A8; }
+.s-rec { background: #E3F1EF; color: var(--teal); border: 1px solid #BFDDD9; }
+.s-report { background: #ECEFF3; color: #43505F; border: 1px solid var(--line); }
+.ra-reviewed { margin-left: auto; font-size: 12px; color: var(--green); font-weight: 600; }
+.ra-draft { margin-left: auto; font-size: 12px; color: var(--amber); font-weight: 700; }
+.ra-card-head { padding: 20px 26px 4px; }
+.ra-card-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.ra-card-lede { font-size: 15.5px; line-height: 1.6; color: #34404F; margin: 10px 0 0; padding-left: 14px; border-left: 3px solid var(--gold); }
+.ra-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 34px; padding: 18px 26px 22px; }
+@media (max-width: 900px) { .ra-grid { grid-template-columns: 1fr; } }
+.ra-sec { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--navy);
+  border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 16px 0 10px; }
+.ra-list { list-style: none; padding: 0; margin: 0; }
+.ra-list li { position: relative; padding-left: 16px; margin-bottom: 11px; font-size: 14.2px; line-height: 1.6; color: var(--ink); }
+.ra-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: var(--gold); border-radius: 1px; }
+a.chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted) !important; background: #F1F4F7;
+  border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 3px; text-decoration: none !important; white-space: nowrap; }
+a.chip:hover { color: var(--navy) !important; border-color: var(--navy); }
+.ra-dates { border-left: 2px solid var(--line); margin-left: 4px; padding-left: 0; list-style: none; }
+.ra-dates li { position: relative; padding: 0 0 12px 18px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+.ra-dates li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--gold); }
+.ra-date { display: block; font-weight: 700; color: var(--navy); font-size: 13px; }
+
+.ra-foot { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+"""
+
+
+def esc(s: str) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def regulator(card: dict) -> str:
+    urls = " ".join(s.get("url", "") for s in card.get("sources", {}).values())
+    regs = [r for r, k in (("ESMA", "esma.europa.eu"), ("FCA", "fca.org.uk")) if k in urls]
+    return " · ".join(regs) or "Regulator"
+
+
+def doc_ref(card: dict) -> str:
+    for s in card.get("sources", {}).values():
+        if s.get("ref"):
+            return s["ref"]
+    t = card.get("title", "")
+    m = re.match(r"FCA (\w+/\d+)", t)
+    return m.group(1) if m else ", ".join(card.get("doc_ids", []))
+
+
+def chips(cites: list[str], sources: dict) -> str:
+    out = []
+    for c in cites:
+        url = sources.get(c, {}).get("url")
+        out.append(f'<a class="chip" href="{esc(url)}" target="_blank" title="Open the source">{esc(c)}</a>'
+                   if url else f'<a class="chip">{esc(c)}</a>')
+    return "".join(out)
+
+
+def items(rows: list[dict], sources: dict) -> str:
+    return '<ul class="ra-list">' + "".join(
+        f"<li>{esc(r['text'])}{chips(r.get('cites', []), sources)}</li>" for r in rows) + "</ul>"
+
+
+def masthead() -> None:
+    st.markdown(f"""
+<div class="ra-mast">
+  <div class="ra-brand">{SHIELD}
+    <div><div class="ra-name">REGAEGIS</div><div class="ra-sub">EMIR &amp; MiFIR reporting copilot</div></div>
+  </div>
+  <div class="ra-meaning"><b>Reg</b> (regulation) + <b>Aegis</b> (the shield of Greek myth): a shield for regulatory reporting teams.</div>
+  <div class="ra-tag">Every answer cited, every change caught.</div>
+  <div class="ra-meta">
+    <span><b>16</b> official ESMA &amp; FCA documents</span>
+    <span>Accuracy test <b>18 / 20</b></span>
+    <span>Cites a source or declines to answer</span>
+  </div>
+</div>""", unsafe_allow_html=True)
 
 
 @st.cache_resource
@@ -34,12 +215,19 @@ def get_asker() -> Asker:
     return Asker()
 
 
-def cite_list(cites: list[str], sources: dict) -> str:
-    parts = []
-    for c in cites:
-        s = sources.get(c, {})
-        parts.append(f"[{c}]({s['url']})" if s.get("url") else c)
-    return " ".join(parts)
+def link_citations(text: str, order: dict[str, tuple[int, str]]) -> str:
+    """Turn [E2:para 5#3/part27] into a numbered chip that opens the source."""
+    def rep(m: re.Match) -> str:
+        parts = [p.strip() for p in re.split(r"[;,]\s*(?=[A-Z]\d+:)", m.group(1))]
+        if not all(ID_RE.match(p) for p in parts):
+            return m.group(0)
+        out = []
+        for p in parts:
+            if p in order:
+                n, url = order[p]
+                out.append(f'<a class="cite" href="{esc(url)}" target="_blank" title="{esc(p)}">{n}</a>')
+        return "".join(out)
+    return CITE_RE.sub(rep, text)
 
 
 def show_answer(q: str) -> None:
@@ -55,84 +243,116 @@ def show_answer(q: str) -> None:
             st.error(f"Couldn't get an answer: {e}")
             return
     if r.covered:
-        st.markdown(r.answer)
+        # number sources in the order the answer first cites them
+        seen = [m for m in re.findall(r"[A-Z]\d+:[^\[\];,]+", r.answer)]
+        pos = {sid: i for i, sid in enumerate(dict.fromkeys(x.strip() for x in seen))}
+        r.sources.sort(key=lambda s: pos.get(s["id"], len(pos)))
+        order = {s["id"]: (i, s.get("url", "")) for i, s in enumerate(r.sources, start=1)}
+        n = len(r.sources)
+        st.markdown(f'<div class="ra-status ok">✓ Answered from {n} official source{"s" if n != 1 else ""}</div>',
+                    unsafe_allow_html=True)
+        with st.container(key="answer"):
+            st.markdown(link_citations(html.escape(r.answer, quote=False), order), unsafe_allow_html=True)
         if r.older_source:
-            st.warning("This answer relies on an older source (parts pre-date EMIR REFIT). "
-                       "Check it against the current guidelines.")
-        st.subheader("Sources")
-        for s in r.sources:
-            ref = f" ({s['ref']})" if s.get("ref") else ""
-            with st.expander(f"[{s['id']}] {s['doc_title']}{ref}, {location(s)}"):
-                st.markdown(f"> {s['quote']}")
-                st.markdown(f"[Open the official document]({s['url']})")
+            st.markdown('<div class="ra-older">This answer relies on an older source (parts pre-date EMIR REFIT). '
+                        'Check it against the current guidelines.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ra-sec" style="margin-top:26px">Sources</div>', unsafe_allow_html=True)
+        for i, s in enumerate(r.sources, start=1):
+            ref = f' <span class="ra-ref">{esc(s["ref"])}</span>' if s.get("ref") else ""
+            st.markdown(f"""
+<div class="ra-src"><div class="ra-src-n">{i}</div><div class="ra-src-body">
+  <div class="ra-src-title">{esc(s['doc_title'])}{ref}</div>
+  <div class="ra-src-loc">{esc(s['id'])} · {esc(location(s))}</div>
+  <div class="ra-src-q">“{esc(s['quote'])}”</div>
+  <a class="open" href="{esc(s['url'])}" target="_blank">Open the official document ↗</a>
+</div></div>""", unsafe_allow_html=True)
     else:
-        st.info(NOT_COVERED)
+        st.markdown('<div class="ra-status no">Not covered by the sources</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="ra-notcovered">{esc(NOT_COVERED)}</div>', unsafe_allow_html=True)
     if r.note:
         st.caption(r.note)
-    with st.expander("How RegAegis searched"):
+    with st.expander("How REGAEGIS searched"):
         for i, sq in enumerate(r.searches, start=1):
             st.write(f"{i}. {sq}")
         st.write(f"{len(r.retrieved)} sections read.")
-    st.caption(DISCLAIMER)
 
 
-ask_tab, watch_tab = st.tabs(["Ask", "Watch"])
+def card_html(card: dict) -> str:
+    src = card.get("sources", {})
+    label, cls = STATUS.get(card.get("status"), (card.get("status", "").title(), "s-report"))
+    flag = ('<span class="ra-reviewed">✓ Reviewed</span>' if card.get("review") == "approved"
+            else '<span class="ra-draft">DRAFT · awaiting review</span>')
+    left = f'<div class="ra-sec">What changed</div>{items(card["what_changed"], src)}'
+    if card.get("fields_and_controls"):
+        left += f'<div class="ra-sec">Fields and controls affected</div>{items(card["fields_and_controls"], src)}'
+    right = f'<div class="ra-sec">Who should care</div>{items(card["who_should_care"], src)}'
+    if card.get("key_dates"):
+        right += '<div class="ra-sec">Key dates</div><ul class="ra-dates">' + "".join(
+            f'<li><span class="ra-date">{esc(d["date"])}</span>{esc(d["what"])}{chips(d.get("cites", []), src)}</li>'
+            for d in card["key_dates"]) + "</ul>"
+    return f"""
+<div class="ra-card">
+  <div class="ra-card-top"><span class="ra-reg">{esc(regulator(card))}</span><span class="ra-pill {cls}">{esc(label)}</span>
+    <span class="ra-ref">{esc(doc_ref(card))}</span>{flag}</div>
+  <div class="ra-card-head"><div class="ra-card-title">{esc(card['title'])}</div>
+    <div class="ra-card-lede">{esc(card['headline'])}</div></div>
+  <div class="ra-grid"><div>{left}</div><div>{right}</div></div>
+</div>"""
+
+
+st.set_page_config(page_title="REGAEGIS — EMIR & MiFIR copilot", page_icon="🛡️", layout="wide")
+st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
+masthead()
+
+ask_tab, watch_tab = st.tabs(["Ask the rulebook", "Regulatory watch"])
 
 with ask_tab:
-    st.write("Ask a field-level EMIR or MiFIR reporting question. Answers come only from official "
-             "ESMA and FCA sources, with a citation on every point.")
+    st.markdown('<div class="ra-intro">Ask a field-level EMIR or MiFIR reporting question. Answers come only from '
+                'official ESMA and FCA sources, with a citation on every point.</div>', unsafe_allow_html=True)
     if "q" not in st.session_state:
         st.session_state.q = ""
-    cols = st.columns(len(EXAMPLES))
-    for col, ex in zip(cols, EXAMPLES):
-        if col.button(ex, use_container_width=True):
-            st.session_state.q = ex
+    st.markdown('<div class="ra-label">Try an example</div>', unsafe_allow_html=True)
+    with st.container(key="examples"):
+        cols = st.columns(len(EXAMPLES))
+        for col, ex in zip(cols, EXAMPLES):
+            if col.button(ex, use_container_width=True):
+                st.session_state.q = ex
     q = st.text_input("Your question", key="q", placeholder="e.g. What values can the trading capacity field take?")
     if st.button("Ask", type="primary") and q.strip():
         show_answer(q.strip())
 
 with watch_tab:
-    st.write("One-screen summaries of new ESMA and FCA publications on transaction and trade reporting. "
-             "Each card is drafted from the publication and reviewed by a person before it appears here.")
+    st.markdown('<div class="ra-intro">One-screen briefings on new ESMA and FCA publications on transaction and trade '
+                'reporting. Each card is drafted from the publication, every point is cited, and a person reviews it '
+                'before it appears here.</div>', unsafe_allow_html=True)
     cards = []
     for p in sorted(CARDS.glob("*.json")):
         try:
             cards.append((p, json.loads(p.read_text(encoding="utf-8"))))
         except json.JSONDecodeError:
             st.warning(f"Couldn't read {p.name}")
+    approved = [c for _, c in cards if c.get("review") == "approved"]
+    if approved:
+        regs = " · ".join(sorted({regulator(c) for c in approved}))
+        n_cites = sum(len(c.get("sources", {})) for c in approved)
+        st.markdown(f"""<div class="ra-summary">
+  <div class="ra-stat"><b>{len(approved)}</b><span>Publications</span></div>
+  <div class="ra-stat"><b>{n_cites}</b><span>Cited paragraphs</span></div>
+  <div class="ra-stat"><b>{esc(regs)}</b><span>Regulators</span></div>
+</div>""", unsafe_allow_html=True)
     show_drafts = st.toggle("Show drafts awaiting review", value=False)
     shown = [(p, c) for p, c in cards if c.get("review") == "approved" or show_drafts]
     if not shown:
         st.info("No approved cards yet. Create one with: python watch/make_card.py W4"
                 if not cards else "No approved cards yet. Turn on 'Show drafts' to review them.")
-    for path, card in sorted(shown, key=lambda pc: pc[1].get("key_dates", [{}])[0].get("date", ""), reverse=True):
-        src = card.get("sources", {})
-        with st.container(border=True):
-            badge = STATUS_LABEL.get(card.get("status"), card.get("status", ""))
-            draft = " · DRAFT" if card.get("review") != "approved" else ""
-            st.caption(f"{badge} · {', '.join(card.get('doc_ids', []))}{draft}")
-            st.subheader(card["title"])
-            st.write(card["headline"])
-            c1, c2 = st.columns(2)
-            with c1:
-                st.markdown("**What changed**")
-                for it in card["what_changed"]:
-                    st.markdown(f"- {it['text']} {cite_list(it['cites'], src)}")
-                if card.get("fields_and_controls"):
-                    st.markdown("**Fields and controls affected**")
-                    for it in card["fields_and_controls"]:
-                        st.markdown(f"- {it['text']} {cite_list(it['cites'], src)}")
-            with c2:
-                st.markdown("**Who should care**")
-                for it in card["who_should_care"]:
-                    st.markdown(f"- {it['text']} {cite_list(it['cites'], src)}")
-                if card.get("key_dates"):
-                    st.markdown("**Key dates**")
-                    for it in card["key_dates"]:
-                        st.markdown(f"- **{it['date']}**: {it['what']} {cite_list(it['cites'], src)}")
-            if card.get("review") != "approved":
-                if st.button("Approve this card", key=f"approve-{path.name}"):
-                    card["review"] = "approved"
-                    path.write_text(json.dumps(card, indent=2, ensure_ascii=False), encoding="utf-8")
-                    st.rerun()
-    st.caption(DISCLAIMER)
+    rank = {k: i for i, k in enumerate(STATUS)}  # final rules first, then consultations, ...
+    for path, card in sorted(shown, key=lambda pc: rank.get(pc[1].get("status"), 99)):
+        st.markdown(card_html(card), unsafe_allow_html=True)
+        if card.get("review") != "approved":
+            if st.button("Approve this card", key=f"approve-{path.name}"):
+                card["review"] = "approved"
+                path.write_text(json.dumps(card, indent=2, ensure_ascii=False), encoding="utf-8")
+                st.rerun()
+
+st.markdown(f'<div class="ra-foot">{esc(DISCLAIMER)} REGAEGIS reads public ESMA and FCA publications; '
+            'it is not affiliated with either regulator.</div>', unsafe_allow_html=True)

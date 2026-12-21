@@ -1,4 +1,4 @@
-# RegAegis — LinkedIn launch post (draft)
+# REGAEGIS — LinkedIn launch post (draft)
 
 **Before posting:** make the GitHub repo public (Settings → General → Danger zone → Change visibility), check the README screenshots show, and have the video and thumbnail ready.
 
@@ -12,7 +12,7 @@ ESMA says EU firms could save up to €1bn a year by simplifying transaction rep
 
 If you work in regulatory reporting, the rulebook is moving. So I built a tool to keep up with it.
 
-RegAegis — EMIR & MiFIR copilot. Every answer cited, every change caught.
+REGAEGIS — EMIR & MiFIR copilot. Every answer cited, every change caught.
 
 🔎 Ask: type a field-level question ("when is the transmission of order indicator true?", "how is a cleared IRS valued under EMIR REFIT?") and get a plain-English answer quoting the exact ESMA or FCA rule, paragraph or Q&A, with a link to the source.
 
