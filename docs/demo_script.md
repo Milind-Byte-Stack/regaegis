@@ -12,7 +12,7 @@ Run each question once before recording so you know what comes back, then record
 
 **0:20–1:10 — Ask (field-level question)**
 
-Click the example *"How should the valuation be reported for a cleared IRS?"*, then **Ask**.
+Point at the three "how it works" boxes, then click the example *"How should the valuation be reported for a cleared IRS?"*, then **Ask**.
 
 > "I ask a question the way I would on the desk. REGAEGIS searches the ESMA guidelines, validation rules and Q&As, and answers only from them."
 
@@ -32,7 +32,7 @@ Type: *"What are the SFTR reporting deadlines for securities lending?"* → **As
 
 **1:40–2:30 — Watch (change feed)**
 
-Switch to the **Watch** tab, scroll the PS26/15 card.
+Switch to the **Regulatory watch** tab. Pause on the Upcoming milestones panel, then the PS26/15 card's key figures, then click **Read the full briefing**.
 
 > "Watch turns new ESMA and FCA publications into one-screen cards: what changed, which reporting fields and controls it touches, who should care and the key dates. Here's PS26/15: 3 April 2028, and the fields that go. Each point links back to the paragraph it came from, and I review every card before it's published."
 
