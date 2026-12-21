@@ -11,8 +11,15 @@ REGAEGIS answers field-level EMIR and MiFIR reporting questions and tracks what 
 
 > Not legal or compliance advice. Always check the cited source.
 
-![Ask](docs/screenshots/ask.png)
-![Watch](docs/screenshots/watch.png)
+### Ask the rulebook
+A field-level question, answered only from official sources. Each numbered marker opens the exact rule or paragraph it came from.
+
+![Ask: a cited answer on how to report the valuation of a cleared IRS](docs/screenshots/ask.png)
+
+### Regulatory watch
+Reviewed briefings on new ESMA and FCA publications: key figures, key points, upcoming milestones, and a footnoted source for every point.
+
+![Regulatory watch: the FCA PS26/15 briefing](docs/screenshots/watch.png)
 
 ## Accuracy
 
