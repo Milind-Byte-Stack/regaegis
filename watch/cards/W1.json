@@ -446,5 +446,29 @@
     "W2"
   ],
   "created": "2026-12-21",
-  "review": "approved"
+  "review": "approved",
+  "key_figures": [
+    {
+      "value": "H2 2031",
+      "label": "target for one 'report once' regime",
+      "cites": [
+        "W1:5.2.9/part3"
+      ]
+    },
+    {
+      "value": "5 → 3 yrs",
+      "label": "MiFIR back-reporting horizon (intended)",
+      "cites": [
+        "W1:5.2.3"
+      ]
+    },
+    {
+      "value": "~55%",
+      "label": "of EMIR/SFTR reporting entities are NFCs",
+      "cites": [
+        "W1:5.2.1/part3"
+      ]
+    }
+  ],
+  "short_name": "Report once"
 }

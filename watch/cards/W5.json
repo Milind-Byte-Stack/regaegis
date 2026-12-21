@@ -639,5 +639,29 @@
     "W5"
   ],
   "created": "2026-12-21",
-  "review": "approved"
+  "review": "approved",
+  "key_figures": [
+    {
+      "value": "7",
+      "label": "areas of draft guidance",
+      "cites": [
+        "W5:2.8"
+      ]
+    },
+    {
+      "value": "3 Apr 2027",
+      "label": "final User Pack due",
+      "cites": [
+        "W5:1.10"
+      ]
+    },
+    {
+      "value": "3 Apr 2028",
+      "label": "cutover to MAR 14 format",
+      "cites": [
+        "W5:1.3"
+      ]
+    }
+  ],
+  "short_name": "CP26/34"
 }

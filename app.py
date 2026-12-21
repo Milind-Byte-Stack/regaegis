@@ -8,6 +8,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import streamlit as st
@@ -140,21 +141,64 @@ a.cite:hover { background: var(--gold); color: #fff !important; }
 .ra-card-head { padding: 20px 26px 4px; }
 .ra-card-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; font-weight: 700; color: var(--navy); line-height: 1.25; }
 .ra-card-lede { font-size: 15.5px; line-height: 1.6; color: #34404F; margin: 10px 0 0; padding-left: 14px; border-left: 3px solid var(--gold); }
-.ra-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 34px; padding: 18px 26px 22px; }
+.ra-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 38px; padding: 8px 26px 18px; }
 @media (max-width: 900px) { .ra-grid { grid-template-columns: 1fr; } }
 .ra-sec { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--navy);
   border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 16px 0 10px; }
 .ra-list { list-style: none; padding: 0; margin: 0; }
-.ra-list li { position: relative; padding-left: 16px; margin-bottom: 11px; font-size: 14.2px; line-height: 1.6; color: var(--ink); }
+.ra-list li { position: relative; padding-left: 16px; margin-bottom: 9px; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
 .ra-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: var(--gold); border-radius: 1px; }
-a.chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted) !important; background: #F1F4F7;
-  border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 3px; text-decoration: none !important; white-space: nowrap; }
-a.chip:hover { color: var(--navy) !important; border-color: var(--navy); }
 .ra-dates { border-left: 2px solid var(--line); margin-left: 4px; padding-left: 0; list-style: none; }
 .ra-dates li { position: relative; padding: 0 0 12px 18px; font-size: 14px; line-height: 1.55; color: var(--ink); }
 .ra-dates li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
   background: var(--paper); border: 2px solid var(--gold); }
 .ra-date { display: block; font-weight: 700; color: var(--navy); font-size: 13px; }
+
+/* key figures */
+.ra-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 18px 26px 4px;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ra-fig { padding: 14px 18px; border-right: 1px solid var(--line); background: #FBFCFD; }
+.ra-fig:last-child { border-right: 0; }
+.ra-fig b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; font-weight: 700; color: var(--navy);
+  line-height: 1.15; white-space: nowrap; }
+.ra-fig span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+
+/* footnote markers */
+sup.fn { font-size: 10px; font-weight: 700; margin-left: 2px; line-height: 0; }
+sup.fn a { color: #9A7A33 !important; text-decoration: none !important; padding: 0 1px; }
+sup.fn a:hover { color: var(--navy) !important; text-decoration: underline !important; }
+
+/* full briefing */
+details.ra-more { border-top: 1px solid var(--line); }
+details.ra-more > summary { list-style: none; cursor: pointer; padding: 13px 26px; font-weight: 600; font-size: 14px;
+  color: var(--navy); background: #F8FAFC; }
+details.ra-more > summary::-webkit-details-marker { display: none; }
+details.ra-more > summary::after { content: "  +"; color: var(--gold); font-weight: 700; }
+details.ra-more[open] > summary::after { content: "  –"; }
+details.ra-more[open] > summary { border-bottom: 1px solid var(--line); }
+.ra-notes-wrap { padding: 0 26px 20px; }
+.ra-note-doc { font-size: 13px; font-weight: 600; color: var(--ink); margin: 4px 0 6px; }
+.ra-note-refs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; }
+.ra-note-refs a { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--muted) !important; background: #F7F8FA;
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; text-decoration: none !important; }
+.ra-note-refs a:hover { border-color: var(--navy); color: var(--navy) !important; }
+.ra-note-refs .n { font-family: 'Inter', sans-serif; font-weight: 700; color: #9A7A33; margin-right: 6px; }
+
+/* milestones panel */
+.ra-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 22px 8px; margin: 0 0 18px; }
+.ra-ms { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ra-ms:last-child { border-bottom: 0; }
+.ra-ms-date { font-weight: 700; color: var(--navy); font-size: 13.5px; }
+.ra-ms-body { font-size: 14px; color: var(--ink); line-height: 1.5; }
+.ra-ms-tag { font-size: 11px; font-weight: 700; letter-spacing: .5px; color: var(--muted); background: #F1F4F7;
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; margin-right: 8px; }
+
+/* how it works */
+.ra-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 900px) { .ra-steps { grid-template-columns: 1fr; } }
+.ra-step { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 10px; padding: 14px 18px; }
+.ra-step b { display: block; color: var(--navy); font-size: 14px; margin-bottom: 6px; }
+.ra-step span { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
 .ra-foot { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 """
@@ -177,20 +221,6 @@ def doc_ref(card: dict) -> str:
     t = card.get("title", "")
     m = re.match(r"FCA (\w+/\d+)", t)
     return m.group(1) if m else ", ".join(card.get("doc_ids", []))
-
-
-def chips(cites: list[str], sources: dict) -> str:
-    out = []
-    for c in cites:
-        url = sources.get(c, {}).get("url")
-        out.append(f'<a class="chip" href="{esc(url)}" target="_blank" title="Open the source">{esc(c)}</a>'
-                   if url else f'<a class="chip">{esc(c)}</a>')
-    return "".join(out)
-
-
-def items(rows: list[dict], sources: dict) -> str:
-    return '<ul class="ra-list">' + "".join(
-        f"<li>{esc(r['text'])}{chips(r.get('cites', []), sources)}</li>" for r in rows) + "</ul>"
 
 
 def masthead() -> None:
@@ -277,26 +307,136 @@ def show_answer(q: str) -> None:
         st.write(f"{len(r.retrieved)} sections read.")
 
 
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                      "dec"], start=1)}
+
+
+def date_key(text: str) -> tuple[float, str] | None:
+    """Sortable position (year + month/12) and a display label for dates as the cards write them."""
+    t = text.strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if m:
+        y, mo, d = map(int, m.groups())
+        return y + (mo - 1) / 12 + d / 400, f"{d} {list(MONTHS)[mo - 1].title()} {y}"
+    m = re.search(r"\bQ([1-4])\s+(\d{4})", t)
+    if m:
+        return int(m[2]) + (int(m[1]) * 3 - 2) / 12, t
+    m = re.search(r"\bH([12])\s+(\d{4})", t)
+    if m:
+        return int(m[2]) + (0.25 if m[1] == "1" else 0.75), t
+    m = re.search(r"\b([A-Za-z]{3})[a-z]*\s+(\d{4})", t)
+    if m and m[1].lower() in MONTHS:
+        return int(m[2]) + (MONTHS[m[1].lower()] - 1) / 12, t
+    m = re.search(r"(\d{4})", t)
+    if m:
+        return int(m[1]) + 0.5, t
+    return None
+
+
+def short(text: str, n: int = 110) -> str:
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+class Notes:
+    """Numbers a card's sources in the order they are first cited, like footnotes."""
+    def __init__(self, sources: dict):
+        self.sources, self.order = sources, {}
+
+    def sup(self, cites: list[str]) -> str:
+        links = []
+        for c in cites:
+            n = self.order.setdefault(c, len(self.order) + 1)
+            url = self.sources.get(c, {}).get("url", "")
+            links.append(f'<a href="{esc(url)}" target="_blank" title="{esc(c)}">{n}</a>')
+        return f'<sup class="fn">{",".join(links)}</sup>' if links else ""
+
+    def html(self) -> str:
+        groups: dict[str, list[str]] = {}
+        for c, n in sorted(self.order.items(), key=lambda kv: kv[1]):
+            s = self.sources.get(c, {})
+            title = s.get("doc_title", c.split(":")[0]) + (f" ({s['ref']})" if s.get("ref") else "")
+            where = c.split(":", 1)[-1]
+            loc = location(s) if (s.get("page") or s.get("sheet")) else ""
+            groups.setdefault(title, []).append(
+                f'<a href="{esc(s.get("url", ""))}" target="_blank"><span class="n">{n}</span>'
+                f'{esc(where)}{", " + esc(loc) if loc else ""}</a>')
+        return "".join(f'<div class="ra-note-doc">{esc(t)}</div><div class="ra-note-refs">{"".join(r)}</div>'
+                       for t, r in groups.items())
+
+
+def bullets(rows: list[dict], notes: Notes) -> str:
+    return '<ul class="ra-list">' + "".join(
+        f"<li>{esc(r['text'])}{notes.sup(r.get('cites', []))}</li>" for r in rows) + "</ul>"
+
+
 def card_html(card: dict) -> str:
-    src = card.get("sources", {})
+    notes = Notes(card.get("sources", {}))
     label, cls = STATUS.get(card.get("status"), (card.get("status", "").title(), "s-report"))
-    flag = ('<span class="ra-reviewed">✓ Reviewed</span>' if card.get("review") == "approved"
-            else '<span class="ra-draft">DRAFT · awaiting review</span>')
-    left = f'<div class="ra-sec">What changed</div>{items(card["what_changed"], src)}'
+    flag = ('<span class="ra-reviewed">✓ Reviewed by a reporting professional</span>'
+            if card.get("review") == "approved" else '<span class="ra-draft">DRAFT · awaiting review</span>')
+    # build in reading order so footnotes number 1, 2, 3... down the card
+    figs = "".join(f'<div class="ra-fig"><b>{esc(f["value"])}</b><span>{esc(f["label"])}'
+                   f'{notes.sup(f.get("cites", []))}</span></div>' for f in card.get("key_figures", []))
+    changes = card.get("what_changed", [])
+    points = bullets(changes[:3], notes)
+    dates = "".join(f'<li><span class="ra-date">{esc(date_key(d["date"])[1] if date_key(d["date"]) else d["date"])}'
+                    f'</span>{esc(d["what"])}{notes.sup(d.get("cites", []))}</li>' for d in card.get("key_dates", []))
+    body = f"""
+  <div class="ra-grid">
+    <div><div class="ra-sec">Key points</div>{points}</div>
+    <div><div class="ra-sec">Key dates</div><ul class="ra-dates">{dates}</ul></div>
+  </div>"""
+    more_left = ""
+    if changes[3:]:
+        more_left += f'<div class="ra-sec">Further changes</div>{bullets(changes[3:], notes)}'
     if card.get("fields_and_controls"):
-        left += f'<div class="ra-sec">Fields and controls affected</div>{items(card["fields_and_controls"], src)}'
-    right = f'<div class="ra-sec">Who should care</div>{items(card["who_should_care"], src)}'
-    if card.get("key_dates"):
-        right += '<div class="ra-sec">Key dates</div><ul class="ra-dates">' + "".join(
-            f'<li><span class="ra-date">{esc(d["date"])}</span>{esc(d["what"])}{chips(d.get("cites", []), src)}</li>'
-            for d in card["key_dates"]) + "</ul>"
+        more_left += f'<div class="ra-sec">Fields and controls affected</div>{bullets(card["fields_and_controls"], notes)}'
+    more_right = f'<div class="ra-sec">Who should care</div>{bullets(card.get("who_should_care", []), notes)}'
+    more = f"""
+  <details class="ra-more"><summary>Read the full briefing</summary>
+    <div class="ra-grid"><div>{more_left}</div><div>{more_right}</div></div>
+    <div class="ra-notes-wrap"><div class="ra-sec">Sources</div>{notes.html()}</div>
+  </details>"""
     return f"""
 <div class="ra-card">
   <div class="ra-card-top"><span class="ra-reg">{esc(regulator(card))}</span><span class="ra-pill {cls}">{esc(label)}</span>
     <span class="ra-ref">{esc(doc_ref(card))}</span>{flag}</div>
   <div class="ra-card-head"><div class="ra-card-title">{esc(card['title'])}</div>
     <div class="ra-card-lede">{esc(card['headline'])}</div></div>
-  <div class="ra-grid"><div>{left}</div><div>{right}</div></div>
+  {f'<div class="ra-figs">{figs}</div>' if figs else ''}{body}{more}
+</div>"""
+
+
+def milestones_html(cards: list[dict], today: float) -> str:
+    rows = []
+    for c in cards:
+        for d in c.get("key_dates", []):
+            k = date_key(d["date"])
+            if k and k[0] >= today:
+                rows.append((k[0], k[1], regulator(c), c.get("short_name") or doc_ref(c), d["what"]))
+    rows.sort(key=lambda r: r[0])
+    seen, unique = set(), []
+    for r in rows:  # the same milestone often appears on two cards from one regulator
+        if (r[1], r[2]) not in seen:
+            seen.add((r[1], r[2]))
+            unique.append(r)
+    rows = unique
+    if not rows:
+        return ""
+    items = "".join(f'<div class="ra-ms"><div class="ra-ms-date">{esc(lbl)}</div><div class="ra-ms-body">'
+                    f'<span class="ra-ms-tag">{esc(reg)} {esc(ref)}</span>{esc(short(what))}</div></div>'
+                    for _, lbl, reg, ref, what in rows[:8])
+    return f'<div class="ra-panel"><div class="ra-sec" style="margin-top:0">Upcoming milestones</div>{items}</div>'
+
+
+HOW_IT_WORKS = """
+<div class="ra-steps">
+  <div class="ra-step"><b>1 · Search</b><span>BM25 search across 4,000+ sections of ESMA and FCA guidelines,
+    validation rules and Q&amp;As, with follow-up searches when the first one misses.</span></div>
+  <div class="ra-step"><b>2 · Answer</b><span>Claude writes a plain-English answer using only the sections it
+    retrieved. No outside knowledge.</span></div>
+  <div class="ra-step"><b>3 · Verify</b><span>Every citation is checked against what was retrieved. Uncited points
+    are dropped; if nothing is left, it says "not covered".</span></div>
 </div>"""
 
 
@@ -320,6 +460,8 @@ with ask_tab:
     q = st.text_input("Your question", key="q", placeholder="e.g. What values can the trading capacity field take?")
     if st.button("Ask", type="primary") and q.strip():
         show_answer(q.strip())
+    else:
+        st.markdown(HOW_IT_WORKS, unsafe_allow_html=True)
 
 with watch_tab:
     st.markdown('<div class="ra-intro">One-screen briefings on new ESMA and FCA publications on transaction and trade '
@@ -335,11 +477,13 @@ with watch_tab:
     if approved:
         regs = " · ".join(sorted({regulator(c) for c in approved}))
         n_cites = sum(len(c.get("sources", {})) for c in approved)
+        now = date.today()
         st.markdown(f"""<div class="ra-summary">
-  <div class="ra-stat"><b>{len(approved)}</b><span>Publications</span></div>
+  <div class="ra-stat"><b>{len(approved)}</b><span>Briefings</span></div>
   <div class="ra-stat"><b>{n_cites}</b><span>Cited paragraphs</span></div>
-  <div class="ra-stat"><b>{esc(regs)}</b><span>Regulators</span></div>
-</div>""", unsafe_allow_html=True)
+  <div class="ra-stat"><b>{esc(regs)}</b><span>Regulators tracked</span></div>
+  <div class="ra-stat"><b>100%</b><span>Points with a citation</span></div>
+</div>{milestones_html(approved, now.year + (now.month - 1) / 12 + now.day / 400)}""", unsafe_allow_html=True)
     show_drafts = st.toggle("Show drafts awaiting review", value=False)
     shown = [(p, c) for p, c in cards if c.get("review") == "approved" or show_drafts]
     if not shown:

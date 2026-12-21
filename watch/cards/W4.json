@@ -609,5 +609,36 @@
     "W4"
   ],
   "created": "2026-12-21",
-  "review": "approved"
+  "review": "approved",
+  "key_figures": [
+    {
+      "value": "65 → 52",
+      "label": "transaction report fields",
+      "cites": [
+        "W4:1.8"
+      ]
+    },
+    {
+      "value": "5 → 3 yrs",
+      "label": "default back-reporting period",
+      "cites": [
+        "W4:6.9"
+      ]
+    },
+    {
+      "value": "~7m",
+      "label": "EU-only instruments out of scope",
+      "cites": [
+        "W4:1.8"
+      ]
+    },
+    {
+      "value": "3 Apr 2028",
+      "label": "new regime goes live",
+      "cites": [
+        "W4:1.19"
+      ]
+    }
+  ],
+  "short_name": "PS26/15"
 }

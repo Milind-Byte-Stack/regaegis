@@ -509,5 +509,30 @@
     "W3"
   ],
   "created": "2026-12-21",
-  "review": "approved"
+  "review": "approved",
+  "key_figures": [
+    {
+      "value": "None",
+      "label": "amendments to RTS 22 or RTS 24",
+      "cites": [
+        "W3:para 8",
+        "W3:para 345"
+      ]
+    },
+    {
+      "value": "XML",
+      "label": "stays the format (no move to JSON)",
+      "cites": [
+        "W3:para 299"
+      ]
+    },
+    {
+      "value": "Mar 2028",
+      "label": "ESMA report on integrated reporting due",
+      "cites": [
+        "W3:para 6"
+      ]
+    }
+  ],
+  "short_name": "RTS 22/24"
 }

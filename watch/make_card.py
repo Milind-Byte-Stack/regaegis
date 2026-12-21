@@ -44,6 +44,9 @@ Write for a reporting analyst or head of regulatory reporting:
   controls affected. Use field numbers and names as the source writes them. 0-6 items.
 - who_should_care: types of firm or team affected, 1-4 items.
 - key_dates: dates in YYYY-MM-DD where the source gives a full date (else as written), with what happens.
+- key_figures: 2-4 headline numbers or dates a reader should remember, as a short value
+  (e.g. "65 → 52", "3 Apr 2028", "5 → 3 yrs") and a few-word label (e.g. "transaction report fields").
+  Only figures the sections state.
 - status: one of final_rule, consultation, recommendation, report, news.
 Keep every item to one or two sentences. Plain English.
 """
@@ -61,6 +64,13 @@ DATE_ITEM = {
     "required": ["date", "what", "cites"],
     "additionalProperties": False,
 }
+FIGURE_ITEM = {
+    "type": "object",
+    "properties": {"value": {"type": "string"}, "label": {"type": "string"},
+                   "cites": {"type": "array", "items": {"type": "string"}}},
+    "required": ["value", "label", "cites"],
+    "additionalProperties": False,
+}
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -71,8 +81,10 @@ SCHEMA = {
         "fields_and_controls": {"type": "array", "items": ITEM},
         "who_should_care": {"type": "array", "items": ITEM},
         "key_dates": {"type": "array", "items": DATE_ITEM},
+        "key_figures": {"type": "array", "items": FIGURE_ITEM},
     },
-    "required": ["title", "headline", "status", "what_changed", "fields_and_controls", "who_should_care", "key_dates"],
+    "required": ["title", "headline", "status", "what_changed", "fields_and_controls", "who_should_care", "key_dates",
+                 "key_figures"],
     "additionalProperties": False,
 }
 
@@ -91,7 +103,7 @@ def clean_items(items: list[dict], valid: set[str], dropped: list[str]) -> list[
         if cites:
             out.append({**it, "cites": cites})
         else:
-            dropped.append(it.get("text") or it.get("what", ""))
+            dropped.append(it.get("text") or it.get("what") or it.get("label", ""))
     return out
 
 
@@ -140,9 +152,10 @@ def main() -> int:
 
     by_id = {s["id"]: s for s in secs}
     dropped: list[str] = []
-    for key in ("what_changed", "fields_and_controls", "who_should_care", "key_dates"):
-        card[key] = clean_items(card[key], set(by_id), dropped)
-    used = sorted({c for key in ("what_changed", "fields_and_controls", "who_should_care", "key_dates")
+    keys = ("what_changed", "fields_and_controls", "who_should_care", "key_dates", "key_figures")
+    for key in keys:
+        card[key] = clean_items(card.get(key, []), set(by_id), dropped)
+    used = sorted({c for key in keys
                    for it in card[key] for c in it["cites"]})
     card["sources"] = {
         c: {"doc_id": by_id[c]["doc_id"], "doc_title": by_id[c]["doc_title"], "ref": by_id[c].get("ref", ""),
@@ -164,6 +177,9 @@ def main() -> int:
         print(label + ":")
         for it in card[key]:
             print(f"  - {it['text']} [{', '.join(it['cites'])}]")
+    print("Key figures:")
+    for it in card["key_figures"]:
+        print(f"  - {it['value']}  {it['label']} [{', '.join(it['cites'])}]")
     print("Key dates:")
     for it in card["key_dates"]:
         print(f"  - {it['date']}: {it['what']} [{', '.join(it['cites'])}]")
